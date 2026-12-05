@@ -1,47 +1,79 @@
-<p align="center"><img src="resources/icon.svg" width="84" alt="GlattTube logo"></p>
+<img src="resources/icon.svg" alt="GlattTube logo" width="64">
 
 # GlattTube
 
-GlattTube is a Windows desktop app for browsing, organising and playing media on your PC, external drives and accessible Windows network shares. Add the folders you already use and browse them in one library. Each profile has its own SQLite database, so a daily library and an archive can stay separate.
+GlattTube brings the videos, photos and audio you already have into one Windows media library. Browse folders on your PC, an external drive or a Windows network share, then play and organise the files where they are.
 
-[Deutsch](README.de.md) · [Changelog](CHANGELOG.md) · [Code signing policy](CODE_SIGNING.md)
+[Deutsch](README.de.md) · [Changelog](CHANGELOG.md)
 
 ## Download
 
-**GlattTube 1.0.0 · Windows x64.** Approved installers and checksums will appear on the [GitHub Releases page](https://github.com/Jayyy-PG/GlattTube/releases). The first public installer is pending completion of the bundled software notices and corresponding sources. Use the [manual verification steps](CODE_SIGNING.md) when downloading an installer.
+**GlattTube 1.0.0 for Windows x64 is in release preparation.** The public installer and update feed are pending. When the installer is published, the [GitHub Releases page](https://github.com/Jayyy-PG/GlattTube/releases) will provide the download and SHA-256 checksum. Follow the [verification instructions](CODE_SIGNING.md) before running it.
+
+The supported target is **Windows 11 x64**. Allow disk space for the application, thumbnail cache and any exports. Your Windows account needs access to the media folders you add. Playback depends on the format and the streams inside the file.
 
 ## Features
 
-- Browse videos, images and audio with previews, folder navigation and search.
-- Organise media with categories, tags, favourites and playlists.
-- Keep libraries separate with profiles. Start scans and follow their progress in the background tasks panel.
-- Play video and audio, view images and trim supported media locally.
+### Library and categories
 
-See the [screenshot plan](docs/SCREENSHOTS.md).
+Browse by folder, media type or category. Search titles and tags, mark favourites and create playlists. GlattTube can derive categories from folder names, and you can rename or merge them as your library evolves. The background tasks panel reports scan progress and files that need attention.
 
-## Install and get started
+![GlattTube category cards for architecture, landscapes, music, nature, travel and vehicles](docs/screenshots/categories.webp)
 
-1. Use Windows 11 x64 with free space for the application, thumbnails and exports. Your Windows account needs access to any network folders you add.
-2. Verify the installer against the release SHA-256, then run it and choose the installation location.
-3. Open GlattTube, choose or create a profile, and add folders. The initial scan appears in the background tasks panel.
-4. If you used the earlier 4.0.1 build, follow the [manual migration procedure](docs/RELEASING.md). Windows keeps application data under `%APPDATA%\glatttube`.
+### Playback
+
+Open a video or image directly from the grid. The built-in player supports seeking and alternate audio tracks in supported files. The separate audio view gives music and other recordings their own list.
+
+![GlattTube playing a winter landscape from the Absaroka Range](docs/screenshots/player.webp)
+
+<details>
+<summary>Audio view</summary>
+
+![GlattTube audio library showing five demo tracks](docs/screenshots/audio.webp)
+
+</details>
+
+### Profiles and settings
+
+Keep your everyday library and an archive in separate profiles. Each profile has its own SQLite database, folder list and appearance options. Archive profiles are updated by manual scans. Settings let you manage the library's folders, visibility and maintenance.
+
+![GlattTube profile menu showing the four demo profiles](docs/screenshots/profiles.webp)
+
+![GlattTube settings dialog showing the folder and category controls](docs/screenshots/settings.webp)
+
+### Edit mode
+
+Enable edit mode to trim or compress supported media and to rename, move or copy files. File operations act on the files shown in the library.
+
+<details>
+<summary>Edit controls</summary>
+
+![GlattTube edit mode toolbar with trim, compress, move and copy controls](docs/screenshots/editmode.webp)
+
+</details>
+
+## Build from source
+
+Use Windows x64, Node.js 24, Git, PowerShell 7, Python 3, and Visual Studio Build Tools with the C++ desktop workload and a Windows SDK. The build also uses the Windows .NET Framework C# compiler. Run these commands in a clean checkout.
+
+```powershell
+./scripts/release-candidate/ci-prepare.ps1
+npm run typecheck
+./scripts/release-candidate/ci-package.ps1 local
+```
+
+The first script installs locked dependencies, builds the native components and verifies the pinned media tools. Before the FFmpeg assets are hosted on GitHub, set `FFMPEG_RUNTIME_ARCHIVE` to the verified local runtime ZIP. The packaging script prints the location and checksum of the local installer. See [Contributing](CONTRIBUTING.md) for development and testing and [FFmpeg source](docs/FFMPEG_SOURCE.md) for the runtime build.
+
+## Architecture
+
+The interface uses **React, TypeScript, Tailwind CSS and Zustand**. A typed Electron preload bridge connects the sandboxed renderer to the main process. The main process handles SQLite through **better-sqlite3**, coordinates scans and file operations, and runs the separate **FFmpeg and FFprobe** tools for previews and media processing. **electron-vite** builds the app and **electron-builder with NSIS** packages it. [Architecture notes](ARCHITECTURE.md)
 
 ## Updates and privacy
 
-**Settings → Updates & Help** shows the installed version and update status. An enabled release channel checks for stable releases. Downloads and installation require confirmation. GlattTube verifies the Ed25519-signed manifest and checks the complete installer against its signed SHA-512 digest before installing. Windows can display an unknown publisher warning for the unsigned installer. See the [update signing policy](CODE_SIGNING.md). Builds with the channel disabled use the Releases page for upgrades.
+The update flow is intended for release builds. GlattTube verifies an Ed25519 signature on the update manifest, then checks the full installer against the signed SHA-512 before installation. Downloads and installation require confirmation. The Windows installer has no Authenticode signature, so Windows can show an unknown-publisher or SmartScreen prompt. [Update signing policy](CODE_SIGNING.md)
 
-Library data, preferences and thumbnails are stored locally. An enabled update channel contacts GitHub. See the [privacy policy](PRIVACY.md) for storage, traffic and data removal.
-
-## Development
-
-Electron hosts a sandboxed React renderer and a TypeScript main process. A typed preload bridge connects the UI to profile-bound handlers. The main process coordinates SQLite, scanning, file operations and supervised FFmpeg/FFprobe processes. The build uses electron-vite and electron-builder with NSIS.
-
-Use Windows x64, Node.js 24, Python 3 and Visual Studio Build Tools with the C++ desktop workload and a Windows SDK. See [Contributing](CONTRIBUTING.md) for the locked dependency install, tests and installer build, and [Architecture](ARCHITECTURE.md) for process and data boundaries.
-
-## Known limitations
-
-Media support depends on the streams in a file and the Windows environment. Ambiguous MPEG files can be rechecked or assigned a type from the media menu. Unavailable drives or shares can be scanned when they return. Windows on ARM, macOS and Linux are outside the verified build targets.
+Profiles, settings, playback history and thumbnails are stored locally under `%APPDATA%\glatttube`. GlattTube accesses the folders you choose. An enabled update channel contacts GitHub for release metadata and requested downloads. [Privacy details](PRIVACY.md)
 
 ## License
 
-The original GlattTube source code is licensed under the [MIT License](LICENSE). Bundled components, including the separate FFmpeg tools, retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md).
+GlattTube's own source code is available under the [MIT License](LICENSE). Bundled dependencies, including the standalone FFmpeg tools, have their own terms. The screenshots use documented demo media. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Screenshot media credits](docs/demo-library/SOURCES.md)

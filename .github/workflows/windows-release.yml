@@ -95,7 +95,7 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $version = $env:GT_REQUESTED_VERSION
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version' }
-          $required = @("GlattTube-Setup-$version.exe", "GlattTube-Setup-$version.exe.blockmap", 'latest.yml', 'latest.yml.sig', 'SHA256SUMS.txt', 'ffmpeg-corresponding-source.tar.xz', 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_LICENSES.txt', 'LICENSE', 'CODE_SIGNING.md')
+          $required = @("GlattTube-Setup-$version.exe", "GlattTube-Setup-$version.exe.blockmap", 'latest.yml', 'latest.yml.sig', 'SHA256SUMS.txt', 'ffmpeg-corresponding-source.tar.xz', 'installer-sources.tar.gz', 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_LICENSES.txt', 'LICENSE', 'CODE_SIGNING.md')
           $checksums = @{}
           foreach ($line in Get-Content -LiteralPath 'release-artifacts/SHA256SUMS.txt') {
             if ($line -cnotmatch '^([0-9a-f]{64})  ([A-Za-z0-9_.-]+)$' -or $checksums.ContainsKey($Matches[2])) { throw 'Invalid checksum ledger' }

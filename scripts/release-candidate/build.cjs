@@ -6,10 +6,6 @@ const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest
 for(const method of ['spawn','spawnSync','execFile','execFileSync']){const old=cp[method];cp[method]=function(file,args,options,callback){const absolute=path.resolve(String(file));if(/^(electron|glatttube|glatttubepilot|chrome|msedge|explorer)(?:\.exe)?$/i.test(path.basename(absolute))||/\.exe$/i.test(absolute)&&absolute.toLowerCase().startsWith(root.toLowerCase()+path.sep))throw Error('Application/installer execution forbidden');launches.push({file:String(file),method});if(typeof options==='function'){callback=options;options={}}return old.call(this,file,args,{...options,windowsHide:true},callback)}}
 cp.exec=cp.execSync=()=>{throw Error('Shell execution forbidden')};
 process.env.TEMP=path.join(root,'tmp');process.env.TMP=process.env.TEMP;process.env.CSC_IDENTITY_AUTO_DISCOVERY='false';process.env.ELECTRON_BUILDER_COMPRESSION_LEVEL='1';
-const cache=path.join(process.env.LOCALAPPDATA,'electron-builder/Cache/nsis');
-for(const [env,dir] of [['ELECTRON_BUILDER_NSIS_DIR','nsis-3.0.4.1'],['ELECTRON_BUILDER_NSIS_RESOURCES_DIR','nsis-resources-3.4.1']]){
- const cached=path.join(cache,dir);if(fs.existsSync(cached))process.env[env]=cached;
-}
 function cli(file,args,extra={}){const r=cp.spawnSync(file,args,{cwd:repo,encoding:'utf8',timeout:300000,maxBuffer:20*1024*1024,...extra});if(r.error||r.status!==0)throw Error((r.stderr||'')+(r.stdout||'')+String(r.error||''));return r.stdout}
 async function main(){
  assert.equal(cli('git',['rev-parse','HEAD']).trim(),commit);assert.equal(cli('git',['diff','HEAD','--','src','package.json','package-lock.json','resources','logo.ico']).trim(),'');
@@ -36,13 +32,26 @@ async function main(){
    nsis:{...config.nsis,deleteAppDataOnUninstall:false,runAfterFinish:false,artifactName:setupName,...(publicRelease?{differentialPackage:false}:{}),include:path.join(__dirname,'upgrade-guard.nsh')}});
  assert.equal(config.appId,'com.glatttube.app');assert.equal(config.productName,'GlattTube');
  config.extraResources.push({from:path.join(source,'THIRD_PARTY_NOTICES.md'),to:'THIRD_PARTY_NOTICES.md'});
- const licenseFile=require('./licenses.cjs').writeLicenses(root);
+ const nsis=require('./prepare-nsis.cjs'),toolset=await nsis.prepareToolset(path.join(repo,'.superpowers'));
+ Object.assign(process.env,toolset.env);
+ const installerSourcesSha256=await nsis.writeInstallerSources(root,source,toolset);
+ const licenseFile=require('./licenses.cjs').writeLicenses(root,toolset);
  config.extraResources.push({from:licenseFile,to:'THIRD_PARTY_LICENSES.txt'});
  const file=path.join(root,'builder-config.json');fs.writeFileSync(file,JSON.stringify(config,null,2));
- // Standard NSIS upgrade/uninstall semantics are retained. Replace its build-time
- // intermediate execution with builder's own static PE/NSIS uninstaller reader.
- const {WineVmManager}=require('app-builder-lib/out/vm/WineVm'),{UninstallerReader}=require('app-builder-lib/out/targets/nsis/nsisUtil');let extracted=0;
- WineVmManager.prototype.exec=async function(installer,args){assert.equal(path.dirname(installer),artifacts);assert.deepEqual(args,[]);assert.equal(path.basename(installer),setupName);await UninstallerReader.exec(installer,path.join(artifacts,path.basename(installer,'exe')+'__uninstaller.exe'));extracted++;return ''};
+ // The NSIS compiler copies its final uninstaller through !uninstfinalize.
+ // Retain electron-builder's two-pass flow without launching either executable.
+ const {WineVmManager}=require('app-builder-lib/out/vm/WineVm');let extracted=0;
+ WineVmManager.prototype.exec=async function(installer,args){
+  assert.equal(path.dirname(installer),artifacts);
+  assert.deepEqual(args,[]);
+  assert.equal(path.basename(installer),setupName);
+  const uninstaller=path.join(artifacts,path.basename(installer,'exe')+'__uninstaller.exe');
+  const bytes=fs.readFileSync(uninstaller);
+  assert.ok(bytes.length>32768 && bytes.toString('ascii',0,2)==='MZ','Compiler did not produce a valid uninstaller');
+  fs.copyFileSync(uninstaller,path.join(root,'verified-uninstaller.exe'),fs.constants.COPYFILE_EXCL);
+  extracted++;
+  return '';
+ };
  const {build,Platform}=require('electron-builder');await build({targets:Platform.WINDOWS.createTarget('nsis'),publish:'never',config:file,effectiveOptionComputed:async([defines,commands])=>{
  assert.equal(defines.APP_ID,'com.glatttube.app');assert.equal(defines.VERSION,version);
  const sha512=file=>crypto.createHash('sha512').update(fs.readFileSync(file)).digest('hex').toUpperCase();
@@ -59,6 +68,6 @@ async function main(){
  const expected=productionFileSets(output).flatMap(set=>set.filter.map(x=>'/'+set.to+'/'+x)).sort(),actual=files.filter(x=>x.startsWith('/out/')&&!files.some(y=>y.startsWith(x+'/'))).sort();assert.deepEqual(actual,expected);
  const setup=path.join(artifacts,setupName),hash=sha(setup);fs.writeFileSync(path.join(artifacts,'SHA256SUMS.txt'),hash+'  '+setupName+'\n');
  fs.writeFileSync(path.join(root,'subprocesses.json'),JSON.stringify(launches,null,2));
- fs.writeFileSync(path.join(artifacts,'BUILD-MANIFEST.json'),JSON.stringify({pass:true,commit,version,mode,name:'GlattTube',appId:'com.glatttube.app',userData:'%APPDATA%/glatttube',normalNsisUpgradeSemantics:true,staticUninstallerExtraction:true,installerExecuted:false,publicUpdates:!!updateTrust,productionDataReadOrCopied:false,backupsCreated:false,signed:false,setup,sha256:hash,asarSha256:sha(appAsar),buildVersion,sourceArchiveSha256:sha(archive),strictUpgradeGuard:true,installedPayloadHashGuard:true,guiAcceptance:false},null,2));console.log('NORMAL_INSTALLER_PASS='+setup);
+ fs.writeFileSync(path.join(artifacts,'BUILD-MANIFEST.json'),JSON.stringify({pass:true,commit,version,mode,name:'GlattTube',appId:'com.glatttube.app',userData:'%APPDATA%/glatttube',normalNsisUpgradeSemantics:true,staticUninstallerExtraction:true,installerExecuted:false,publicUpdates:!!updateTrust,productionDataReadOrCopied:false,backupsCreated:false,signed:false,setup,sha256:hash,asarSha256:sha(appAsar),buildVersion,sourceArchiveSha256:sha(archive),strictUpgradeGuard:true,installedPayloadHashGuard:true,nsis:toolset.receipt,installerSourcesSha256,guiAcceptance:false},null,2));console.log('NORMAL_INSTALLER_PASS='+setup);
 }
 main().catch(error=>{fs.writeFileSync(path.join(root,'failure.txt'),String(error.stack));console.error(error);process.exitCode=1});

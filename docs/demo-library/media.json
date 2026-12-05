@@ -1,0 +1,1021 @@
+{
+  "items": [
+    {
+      "kind": "video",
+      "source": "https://www.nps.gov/media/video/view.htm?id=01964B37-C8B7-8B9D-A2DB28BD3EBDF07E",
+      "original": "https://www.nps.gov/nps-audiovideo/audiovideo/f5245bd5-5858-4a3d-82a4-5f62e6e216721080p.mp4",
+      "original_sha256": "b26689eb862f00211c70095cfcffce159e879480befcc1e4df87b05edd28ec49",
+      "credit": "National Park Service",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/yose/learn/photosmultimedia/videos.htm",
+      "category": "Landscapes",
+      "title": "Yosemite Valley in Spring",
+      "tags": [
+        "mountains",
+        "wide view"
+      ],
+      "description": "A wide spring view from Tunnel View.",
+      "edits": "Excerpt from 0.4 s, up to 7.5 s, encoded as silent H.264, metadata stripped.",
+      "path": "Landscapes/Yosemite Valley in Spring.mp4",
+      "bytes": 6825695,
+      "sha256": "a8abbf96fcfc6ff8bd545a5cd9d400ab05697c124258d042bff6cdbbd1e608ba",
+      "duration": 7.508,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "date": "2026-08-21T11:00:00Z",
+      "favourite": true
+    },
+    {
+      "kind": "image",
+      "category": "Architecture",
+      "title": "Golden Gate at Twilight",
+      "tags": [
+        "bridges",
+        "blue hour"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.20964/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/20900/20964v.jpg",
+      "original_sha256": "910220f58e16d5384e7d96852f401c4282af6ea4a3df3c7bd4506a24ec3b6e0e",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-20964",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Architecture/Golden Gate at Twilight.jpg",
+      "bytes": 279247,
+      "sha256": "d7e02f2c7a92d155cd1fdfda4201233e9e0c78d286aef53be394887f209dc384",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        683
+      ],
+      "date": "2026-08-21T07:00:00Z",
+      "favourite": true
+    },
+    {
+      "kind": "image",
+      "category": "Landscapes",
+      "title": "Sunbeam in the Slot Canyon",
+      "tags": [
+        "canyon",
+        "golden light"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.17618/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/17600/17618v.jpg",
+      "original_sha256": "350d2db1c6dbad0c8f51f5932886fd6eab75525b5a42c1032da5b2c324b7540f",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-17618",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Landscapes/Sunbeam in the Slot Canyon.jpg",
+      "bytes": 268865,
+      "sha256": "10d8ae8ba1c80caa6c7619e2ea8d2f79dd484aa3e6259d8228aa86818d86e034",
+      "duration": 0.04,
+      "resolution": [
+        707,
+        1024
+      ],
+      "date": "2026-08-21T03:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Vehicles",
+      "title": "Steam Across Bass Point Creek",
+      "tags": [
+        "rail",
+        "bridges"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.39350/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/39300/39350v.jpg",
+      "original_sha256": "a50d9cb677fe6ea85eb55c833104e4e3fe805cde099d483ab46d223ff945b86a",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-39350",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Vehicles/Steam Across Bass Point Creek.jpg",
+      "bytes": 417988,
+      "sha256": "a42976e6b4b72d724b15d60c0df7319427b47d095796233e8ed04cbb0ce7ce30",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        683
+      ],
+      "date": "2026-08-20T23:00:00Z",
+      "favourite": true
+    },
+    {
+      "kind": "image",
+      "category": "Nature",
+      "title": "Old Faithful and Grazing Bison",
+      "tags": [
+        "wildlife",
+        "geothermal"
+      ],
+      "source": "https://www.nps.gov/npgallery/AssetDetail/09001ddd-5771-47ab-a2be-4dde748afa73",
+      "original": "https://www.nps.gov/npgallery/GetAsset/09001ddd-5771-47ab-a2be-4dde748afa73/proxyhires.jpg",
+      "original_sha256": "5ab9760f2a146f63865c139d1b6a698f76c1befe163a0f05c9ed768ebb323125",
+      "credit": "National Park Service / Diane Renkin",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/npgallery/AssetDetail/09001ddd-5771-47ab-a2be-4dde748afa73",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Nature/Old Faithful and Grazing Bison.jpg",
+      "bytes": 624122,
+      "sha256": "a5bcaaecda042c9dd76229756f2963a56abe48ad62f9db91fe4ca679adc53c66",
+      "duration": 0.04,
+      "resolution": [
+        1920,
+        1280
+      ],
+      "date": "2026-08-20T19:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Architecture",
+      "title": "The Cleveland Arcade",
+      "tags": [
+        "interiors",
+        "symmetry"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.41461/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/41400/41461v.jpg",
+      "original_sha256": "bcf1b1f44fec2696e2e8056d9d1d107f12b8c9bb72108547668c28d9716feea2",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-41461",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Architecture/The Cleveland Arcade.jpg",
+      "bytes": 743649,
+      "sha256": "6e840da8f8291ea90a6a08b1e0418a3b99c3beaef9b845b545f6f5e12f02e691",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        768
+      ],
+      "date": "2026-08-20T15:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Travel",
+      "title": "Cape Neddick Lighthouse",
+      "tags": [
+        "coast",
+        "heritage"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.45795/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/45700/45795v.jpg",
+      "original_sha256": "3efbb339b84405b177c8e05e51b54ddd10fa0424b22ea3805be0db24ae0fb502",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-45795",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Travel/Cape Neddick Lighthouse.jpg",
+      "bytes": 261484,
+      "sha256": "fe52478777771c78a6830068cf630225f9b58a1bbb858a6a2caf6167965c8bd1",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        683
+      ],
+      "date": "2026-08-20T11:00:00Z",
+      "favourite": true
+    },
+    {
+      "kind": "video",
+      "source": "https://www.nps.gov/yell/learn/photosmultimedia/vl_bisonsummer.htm",
+      "original": "https://www.nps.gov/nps-audiovideo/legacy/yell/FDC8AC8C-155D-451F-6709D7392955B151/yell-341A2698MOV_1280x720.mp4",
+      "original_sha256": "4bf096c2cc4c451c32210c7723ba95cf9691383f7d031d4cbe12bc308731664f",
+      "credit": "National Park Service",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/yell/learn/photosmultimedia/videolibrary.htm",
+      "category": "Nature",
+      "title": "Summer Bison in Yellowstone",
+      "tags": [
+        "wildlife",
+        "grasslands"
+      ],
+      "description": "Bison on the summer range in Yellowstone.",
+      "edits": "Excerpt from 1 s, up to 14 s, encoded as silent H.264, metadata stripped.",
+      "path": "Nature/Summer Bison in Yellowstone.mp4",
+      "bytes": 12458584,
+      "sha256": "3b7e9040997ea18bc992ef8c1eaaf66853d6b183b9c65f2b8dc342e8d60ab530",
+      "duration": 14.014,
+      "resolution": [
+        1280,
+        720
+      ],
+      "date": "2026-08-20T07:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "video",
+      "source": "https://www.nps.gov/yell/learn/photosmultimedia/vl_lowerfalls.htm",
+      "original": "https://www.nps.gov/nps-audiovideo/legacy/yell/77B87078-1DD8-B71B-0BF726FF93C0CA13/yell-IMG01622_1280x720.mp4",
+      "original_sha256": "3843fb9a9ebd7cefdbde8ea27525f8f51ab58f4dfa5349198916d6492c4b98a0",
+      "credit": "National Park Service",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/yell/learn/photosmultimedia/videolibrary.htm",
+      "category": "Landscapes",
+      "title": "Lower Falls from Lookout Point",
+      "tags": [
+        "waterfalls",
+        "canyon"
+      ],
+      "description": "Water drops into the Grand Canyon of the Yellowstone.",
+      "edits": "Excerpt from 2 s, up to 14 s, encoded as silent H.264, metadata stripped.",
+      "path": "Landscapes/Lower Falls from Lookout Point.mp4",
+      "bytes": 3943811,
+      "sha256": "0d00c85e87adcf1ae428b1b8acd6c366e3b86cf52ee6cdf2ba4dc6353a89b8f9",
+      "duration": 14.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "date": "2026-08-20T03:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Travel",
+      "title": "Chicago After Dark",
+      "tags": [
+        "city lights",
+        "reflections"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.18069/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/18000/18069v.jpg",
+      "original_sha256": "13753bbb192dbc8d8df498203fe2ac4df574c4dc4acdf972a0c46fb82c36bd64",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-18069",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Travel/Chicago After Dark.jpg",
+      "bytes": 280018,
+      "sha256": "63550beb7aa266479409a3716b4197ea2145e1dd7ac01e398cea9dd6406e3f48",
+      "duration": 0.04,
+      "resolution": [
+        804,
+        1024
+      ],
+      "date": "2026-08-19T23:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Vehicles",
+      "title": "A Two-Tone Convertible",
+      "tags": [
+        "classic cars",
+        "road trip"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.39840/",
+      "collection": "https://www.loc.gov/free-to-use/cars/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/39800/39840v.jpg",
+      "original_sha256": "1d168ac168ee61a88690c5aba3b732509609ff36b155b39e528f6771f0c193c0",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-39840",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Vehicles/A Two-Tone Convertible.jpg",
+      "bytes": 483917,
+      "sha256": "901364b50633dbd4fa6157817304f1d6ce00d504874ef3a516f9a858d507af98",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        768
+      ],
+      "date": "2026-08-19T19:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Architecture",
+      "title": "Beneath the State House Dome",
+      "tags": [
+        "interiors",
+        "symmetry"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.52518/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/52500/52518v.jpg",
+      "original_sha256": "c3141c4fddde465ea514fbb6ab12f93b4b6b8607142f735f90958cc9bcc49848",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-52518",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Architecture/Beneath the State House Dome.jpg",
+      "bytes": 413718,
+      "sha256": "5cf86ecfc8042ece7d76d018ed422c57c36e75f1a4f15957b4b565fa579581a1",
+      "duration": 0.04,
+      "resolution": [
+        695,
+        1024
+      ],
+      "date": "2026-08-19T15:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Architecture",
+      "title": "A Barn in New England",
+      "tags": [
+        "heritage",
+        "rural"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.19112/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/19100/19112v.jpg",
+      "original_sha256": "de348ad9232d158889ed2dc0c0761684e101c9dae8eda102b16682d553489695",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-19112",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Architecture/A Barn in New England.jpg",
+      "bytes": 348273,
+      "sha256": "d886e1b04faf07e913d13d194e75f75ecf3fc1f47ad764968cc16b9060fd8219",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        671
+      ],
+      "date": "2026-08-19T11:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Architecture",
+      "title": "Airport at Blue Hour",
+      "tags": [
+        "travel",
+        "blue hour"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.16188/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/16100/16188v.jpg",
+      "original_sha256": "ba6d8f0bfad4d8435c850e68457a19a0ef3dd70e9722b26aa041a2451d868274",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-16188",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Architecture/Airport at Blue Hour.jpg",
+      "bytes": 66959,
+      "sha256": "21c0289293e157eb84dedeac917c02fae721135fffb4459d882584b2b2118fb0",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        335
+      ],
+      "date": "2026-08-19T07:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Landscapes",
+      "title": "Autumn on the Natchez Trace",
+      "tags": [
+        "forest",
+        "autumn"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.68556/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/68500/68556v.jpg",
+      "original_sha256": "67962a58b9f9c7c8e285cc907ea1fb5062c8dd15d9a83df064ea77be1dd6aa07",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-68556",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Landscapes/Autumn on the Natchez Trace.jpg",
+      "bytes": 720507,
+      "sha256": "251fc6206d4a1700c3ee4454ded81fa46da235b12deeee1e0668687300fc3f47",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        683
+      ],
+      "date": "2026-08-19T03:00:00Z",
+      "favourite": false
+    },
+    {
+      "title": "Blue Hour on the Coast",
+      "category": "Music",
+      "kind": "audio",
+      "tags": [
+        "soft keys",
+        "ambient"
+      ],
+      "credit": "Original GlattTube demo composition and synthesis",
+      "rights": "CC0 1.0",
+      "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "compose.py",
+      "edits": "Sample-free stereo synthesis and encoding for this demo.",
+      "path": "Music/Blue Hour on the Coast.m4a",
+      "bytes": 684407,
+      "sha256": "f807ae56198985431f3ffd26909b813c29624d077c70ca020d1456a810fe2c88",
+      "duration": 29.7,
+      "resolution": null,
+      "date": "2026-08-18T23:00:00Z",
+      "favourite": true
+    },
+    {
+      "kind": "image",
+      "category": "Landscapes",
+      "title": "Catoctin Mountain Overlook",
+      "tags": [
+        "mountains",
+        "wide view"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.12933/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/12900/12933v.jpg",
+      "original_sha256": "3d99685536a27f8c4e7748eee2e6bab2c4764a2adb4f696f2116c979f3985799",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-12933",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Landscapes/Catoctin Mountain Overlook.jpg",
+      "bytes": 736894,
+      "sha256": "f835737e8135e3b9f175f05f440eb30997a2188377f8c3355441d3a0e352a931",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        794
+      ],
+      "date": "2026-08-18T19:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Landscapes",
+      "title": "Chalk Arches at Monument Rocks",
+      "tags": [
+        "canyon",
+        "wide view"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.67093/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/67000/67093v.jpg",
+      "original_sha256": "9f0ad7e9f0983af0f9826d63b1eda47aa7e96209a6485a731aa1743b36ea4d8f",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-67093",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Landscapes/Chalk Arches at Monument Rocks.jpg",
+      "bytes": 314555,
+      "sha256": "e56bb0a7cd6e2f324ae7fcd46a9feb8d8031bc13fc53cf5bb797f235212ecfeb",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        584
+      ],
+      "date": "2026-08-18T15:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Travel",
+      "title": "Dallas at Dusk",
+      "tags": [
+        "city lights",
+        "skyline"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.12950/",
+      "collection": "https://www.loc.gov/free-to-use/skyscrapers/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/12900/12950v.jpg",
+      "original_sha256": "5e0deb2aaf3ecc6f83ddda6c6441750b8f50809c3e8d002730a00cb96fd8bf46",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-12950",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Travel/Dallas at Dusk.jpg",
+      "bytes": 413667,
+      "sha256": "6fc229e3646ab4efa7767456d89b7357306679d94dd46d32e97d55aadef4dd95",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        790
+      ],
+      "date": "2026-08-18T11:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Travel",
+      "title": "Denver beyond the Lake",
+      "tags": [
+        "waterfront",
+        "skyline"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.17837/",
+      "collection": "https://www.loc.gov/free-to-use/skyscrapers/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/17800/17837v.jpg",
+      "original_sha256": "19a36a502458b9307012cbdc55efd7f91d3a1df6fde498d868551a6492661105",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-17837",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Travel/Denver beyond the Lake.jpg",
+      "bytes": 478347,
+      "sha256": "d75f110474f9596b5f5dd13c0c0ad72b05149dc9cf027d2e22472f36fa7c233c",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        800
+      ],
+      "date": "2026-08-18T07:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "video",
+      "source": "https://www.nps.gov/jotr/learn/photosmultimedia/tortoise-clips.htm",
+      "original": "https://www.nps.gov/nps-audiovideo/audiovideo/6fe84a2a-d7f0-49ba-bcd7-26442d1181871080p.mp4",
+      "original_sha256": "edadd118b30a0a9cdd9e4a97aeb4a8b563c8dbbceb2440b45e17cf13348f3a38",
+      "credit": "National Park Service",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/jotr/learn/photosmultimedia/broll.htm",
+      "category": "Nature",
+      "title": "Desert Tortoise on the Move",
+      "tags": [
+        "wildlife",
+        "desert"
+      ],
+      "description": "A desert tortoise makes its way through scrub.",
+      "edits": "Excerpt from 2 s, up to 14 s, encoded as silent H.264, metadata stripped.",
+      "path": "Nature/Desert Tortoise on the Move.mp4",
+      "bytes": 10913735,
+      "sha256": "5caac2086f30a8d04a2f498a9090ae33ffd97b1d49bbba7a6a2875b9e144d3c1",
+      "duration": 14.014,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "date": "2026-08-18T03:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Vehicles",
+      "title": "Downtown Light Rail",
+      "tags": [
+        "rail",
+        "city"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.63186/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/63100/63186v.jpg",
+      "original_sha256": "a059b92b107b95294a47896c22ef969503faa78068de6f20fa40d24bb18604f4",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-63186",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Vehicles/Downtown Light Rail.jpg",
+      "bytes": 465964,
+      "sha256": "72011bf760b674b5c78ebba2840bf84afebc9813d02544cac741f3418fef2cbf",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        736
+      ],
+      "date": "2026-08-17T23:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "video",
+      "source": "https://www.nps.gov/yell/learn/photosmultimedia/vl_gibbonriverwinter.htm",
+      "original": "https://www.nps.gov/nps-audiovideo/legacy/yell/45595AF5-155D-451F-6710634C740AA10A/yell-Winter0098MTS_1280x720.mp4",
+      "original_sha256": "9b2e6e7cfb4a1a268ec9c69a8dd88d3046c5477e0ea7284bc0cccb528f18d4ce",
+      "credit": "National Park Service",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/yell/learn/photosmultimedia/videolibrary.htm",
+      "category": "Nature",
+      "title": "Gibbon River in Winter",
+      "tags": [
+        "rivers",
+        "winter"
+      ],
+      "description": "Open water framed by winter snow.",
+      "edits": "Excerpt from 1 s, up to 12 s, encoded as silent H.264, metadata stripped.",
+      "path": "Nature/Gibbon River in Winter.mp4",
+      "bytes": 2481756,
+      "sha256": "086c1c6bf6d9da7e711ee72af4e49baf852ab02894903aa5f9046b41eb6e2d41",
+      "duration": 12.012,
+      "resolution": [
+        1280,
+        720
+      ],
+      "date": "2026-08-17T19:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Architecture",
+      "title": "Glass Pyramid at Night",
+      "tags": [
+        "city lights",
+        "geometry"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.27700/",
+      "collection": "https://www.loc.gov/free-to-use/skyscrapers/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/27700/27700v.jpg",
+      "original_sha256": "8ddd2d83f1a57f038d59cc856def1ff4c10d695b75073a6163c85ed0512867e5",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-27700",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Architecture/Glass Pyramid at Night.jpg",
+      "bytes": 308158,
+      "sha256": "6941f415a3292a573a6bce8c53343fa45f6ee849e3f5ebe9dd64e76a507dfa85",
+      "duration": 0.04,
+      "resolution": [
+        602,
+        1024
+      ],
+      "date": "2026-08-17T15:00:00Z",
+      "favourite": false
+    },
+    {
+      "title": "Last Train at Dusk",
+      "category": "Music",
+      "kind": "audio",
+      "tags": [
+        "electronic",
+        "downtempo"
+      ],
+      "credit": "Original GlattTube demo composition and synthesis",
+      "rights": "CC0 1.0",
+      "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "compose.py",
+      "edits": "Sample-free stereo synthesis and encoding for this demo.",
+      "path": "Music/Last Train at Dusk.m4a",
+      "bytes": 473912,
+      "sha256": "b09f2ddf7a61d4c2c0e7b85e83ff0778c0530de5c50f6aa71a8641bb3bee81dc",
+      "duration": 21.238,
+      "resolution": null,
+      "date": "2026-08-17T11:00:00Z",
+      "favourite": false
+    },
+    {
+      "title": "Light Through Cedar",
+      "category": "Music",
+      "kind": "audio",
+      "tags": [
+        "plucked strings",
+        "downtempo"
+      ],
+      "credit": "Original GlattTube demo composition and synthesis",
+      "rights": "CC0 1.0",
+      "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "compose.py",
+      "edits": "Sample-free stereo synthesis and encoding for this demo.",
+      "path": "Music/Light Through Cedar.opus",
+      "bytes": 509926,
+      "sha256": "fa53a441646173e38073c346da56090ca6d7f851afb778a10b8b621f8507a7e2",
+      "duration": 26.353,
+      "resolution": null,
+      "date": "2026-08-17T07:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Landscapes",
+      "title": "Multnomah Falls",
+      "tags": [
+        "waterfalls",
+        "forest"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.16878/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/16800/16878v.jpg",
+      "original_sha256": "f40112270826365c796f15f5e6184b0f455811d79669e013b2be434a4a790aa6",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-16878",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Landscapes/Multnomah Falls.jpg",
+      "bytes": 565970,
+      "sha256": "e3d3cac6783aea8c28c61cd503ef6a7aedc32d8065ca15b36b29402ddd378caa",
+      "duration": 0.04,
+      "resolution": [
+        813,
+        1024
+      ],
+      "date": "2026-08-17T03:00:00Z",
+      "favourite": true
+    },
+    {
+      "kind": "video",
+      "source": "https://www.nps.gov/jotr/learn/photosmultimedia/sunclips.htm",
+      "original": "https://www.nps.gov/nps-audiovideo/audiovideo/bf403faa-915c-44ea-b9a5-eb6a3cf9bb1a1080p.mp4",
+      "original_sha256": "aca7b48548f76a540a9126fc278b28da00735f2bfd9e08059871de49760fc9a0",
+      "credit": "National Park Service",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/jotr/learn/photosmultimedia/broll.htm",
+      "category": "Travel",
+      "title": "Open Sky over Joshua Tree",
+      "tags": [
+        "desert",
+        "golden light"
+      ],
+      "description": "Open sky and wide desert hills in Joshua Tree National Park.",
+      "edits": "Excerpt from 2 s, up to 15 s, encoded as silent H.264, metadata stripped.",
+      "path": "Travel/Open Sky over Joshua Tree.mp4",
+      "bytes": 13038776,
+      "sha256": "e756f2c57b28d737730edbce0387f8dab9a135152cb70b24df74006b621aa750",
+      "duration": 13.055,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "date": "2026-08-16T23:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Vehicles",
+      "title": "Paddlewheel on the Ohio",
+      "tags": [
+        "boats",
+        "rivers"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.63847/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/63800/63847v.jpg",
+      "original_sha256": "c90a41581dc6166e034e32d37d828972004bf43ac37f749e13a9105f36d8b5f9",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-63847",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Vehicles/Paddlewheel on the Ohio.jpg",
+      "bytes": 290134,
+      "sha256": "966d44c55fd5f93883e454a9ea1faa15745fd96a41cc100df298efb0ce594b22",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        555
+      ],
+      "date": "2026-08-16T19:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Travel",
+      "title": "Portsmouth from Above",
+      "tags": [
+        "coast",
+        "aerial"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.48361/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/48300/48361v.jpg",
+      "original_sha256": "d0cc4b534e7a016b292c9c9a532896edd17c0598919618270d6f440578176031",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-48361",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Travel/Portsmouth from Above.jpg",
+      "bytes": 485510,
+      "sha256": "4e1643bdb445cbb3279f9978bd6a1e7011ca3173586568486594bc06d06480cf",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        683
+      ],
+      "date": "2026-08-16T15:00:00Z",
+      "favourite": false
+    },
+    {
+      "title": "Rain on the Glass",
+      "category": "Music",
+      "kind": "audio",
+      "tags": [
+        "soft keys",
+        "ambient"
+      ],
+      "credit": "Original GlattTube demo composition and synthesis",
+      "rights": "CC0 1.0",
+      "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "compose.py",
+      "edits": "Sample-free stereo synthesis and encoding for this demo.",
+      "path": "Music/Rain on the Glass.flac",
+      "bytes": 914641,
+      "sha256": "eef9df93c5c74741a5f1e48f65592b60ed5d2f4302dd9dc8b9d5b078d31307d6",
+      "duration": 32.662,
+      "resolution": null,
+      "date": "2026-08-16T11:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Travel",
+      "title": "Schoolhouse in Grafton",
+      "tags": [
+        "heritage",
+        "road trip"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.70107/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/70100/70107v.jpg",
+      "original_sha256": "414a937bea7bbe06885a0074571d95633a11934e62aae0ce7fc252dc08f650e1",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-70107",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Travel/Schoolhouse in Grafton.jpg",
+      "bytes": 306306,
+      "sha256": "039497ba805c249e0f998002334345bbd93ad1ab7c171f600323e67053b7cc74",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        601
+      ],
+      "date": "2026-08-16T07:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "video",
+      "source": "https://www.nps.gov/yell/learn/photosmultimedia/vl_grandprismatic.htm",
+      "original": "https://www.nps.gov/nps-audiovideo/legacy/yell/7E5FFF00-155D-451F-676262A83E6E19C7/yell-MGBasin00547MTS1_1280x720.mp4",
+      "original_sha256": "384265b22e860199e435108587e5921df09ad7a6893e552a92c1724119aaa31b",
+      "credit": "National Park Service",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/yell/learn/photosmultimedia/videolibrary.htm",
+      "category": "Nature",
+      "title": "Steam over Grand Prismatic Spring",
+      "tags": [
+        "geothermal",
+        "water"
+      ],
+      "description": "Steam drifts across the Midway Geyser Basin.",
+      "edits": "Excerpt from 2 s, up to 16 s, encoded as silent H.264, metadata stripped.",
+      "path": "Nature/Steam over Grand Prismatic Spring.mp4",
+      "bytes": 4905305,
+      "sha256": "8e6cef12b68f1f56d1b5b2663426210ca68bb05a90deabc2ae8bbb96c3e990ca",
+      "duration": 16.016,
+      "resolution": [
+        1280,
+        720
+      ],
+      "date": "2026-08-16T03:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Nature",
+      "title": "Still Water in the Okefenokee",
+      "tags": [
+        "wildlife",
+        "wetlands"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.43619/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/43600/43619v.jpg",
+      "original_sha256": "772b1ae9a112174828f0c039ad07e28ac86d4144a7ec19bdbe6a3df917ef6ab7",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-43619",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Nature/Still Water in the Okefenokee.jpg",
+      "bytes": 317843,
+      "sha256": "ef89d0c715d33e550a008aee5d111759f08009672915ac55736da506d38b4938",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        683
+      ],
+      "date": "2026-08-15T23:00:00Z",
+      "favourite": false
+    },
+    {
+      "title": "The Long Way Home",
+      "category": "Music",
+      "kind": "audio",
+      "tags": [
+        "plucked strings",
+        "road trip"
+      ],
+      "credit": "Original GlattTube demo composition and synthesis",
+      "rights": "CC0 1.0",
+      "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "compose.py",
+      "edits": "Sample-free stereo synthesis and encoding for this demo.",
+      "path": "Music/The Long Way Home.mp3",
+      "bytes": 549294,
+      "sha256": "c291290094d205cf1d8cb5487289a610cfc95b634ceefe029be2fe9ca3e2e3d4",
+      "duration": 22.825,
+      "resolution": null,
+      "date": "2026-08-15T19:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Vehicles",
+      "title": "Vintage Car in the Delta",
+      "tags": [
+        "classic cars",
+        "heritage"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.47017/",
+      "collection": "https://www.loc.gov/free-to-use/cars/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/47000/47017v.jpg",
+      "original_sha256": "b5f5e504d1acab8c87093e4f7732a89d1c7f9c050053f4fbae9bb7620ef3c5fc",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-47017",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Vehicles/Vintage Car in the Delta.jpg",
+      "bytes": 326669,
+      "sha256": "dcf17f33df4ab742be479d9e160ae8d4405ccc1a2cbce3eabdefdfc65ff73696",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        733
+      ],
+      "date": "2026-08-15T15:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "video",
+      "source": "https://www.nps.gov/yell/learn/photosmultimedia/vl_absarokawinter.htm",
+      "original": "https://www.nps.gov/nps-audiovideo/legacy/yell/492C9919-155D-451F-6726EC0D5E539A48/yell-Winter00297MTS_1280x720.mp4",
+      "original_sha256": "faa82eec2b2af824482f922fbe01d615d2552a19acb8d97081b68926b67998ce",
+      "credit": "National Park Service",
+      "rights": "Public domain",
+      "rights_url": "https://www.nps.gov/yell/learn/photosmultimedia/videolibrary.htm",
+      "category": "Landscapes",
+      "title": "Winter on the Absaroka Range",
+      "tags": [
+        "mountains",
+        "winter"
+      ],
+      "description": "A quiet winter panorama over the Absarokas.",
+      "edits": "Excerpt from 0 s, up to 11 s, encoded as silent H.264, metadata stripped.",
+      "path": "Landscapes/Winter on the Absaroka Range.mp4",
+      "bytes": 1651796,
+      "sha256": "23fa98bcf2b3207d56625f3ba082d7b0995f3d2aa7f5719769c57fcd83753943",
+      "duration": 11.011,
+      "resolution": [
+        1280,
+        720
+      ],
+      "date": "2026-08-15T11:00:00Z",
+      "favourite": false
+    },
+    {
+      "kind": "image",
+      "category": "Landscapes",
+      "title": "Yellowstone River and the Absarokas",
+      "tags": [
+        "mountains",
+        "rivers"
+      ],
+      "source": "https://www.loc.gov/resource/highsm.71611/",
+      "collection": "https://www.loc.gov/free-to-use/travel-america/",
+      "original": "https://tile.loc.gov/storage-services/service/pnp/highsm/71600/71611v.jpg",
+      "original_sha256": "fbaf8a93f22b15b93f1a711731b096d321ad7f8c19b5c7f20138d0e22ea49f27",
+      "credit": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-71611",
+      "rights": "Public domain",
+      "rights_url": "https://www.loc.gov/rr/print/res/482_high.html",
+      "edits": "Resized to upper bounds of 1920 × 1600, JPEG derivative, metadata stripped.",
+      "path": "Landscapes/Yellowstone River and the Absarokas.jpg",
+      "bytes": 382317,
+      "sha256": "276c06f4cce1b37fc3b05bc3ff3aa40b178b12daac379de94fd468061e33af31",
+      "duration": 0.04,
+      "resolution": [
+        1024,
+        685
+      ],
+      "date": "2026-08-15T07:00:00Z",
+      "favourite": false
+    }
+  ],
+  "playlists": {
+    "Scenic Routes": [
+      "Yosemite Valley in Spring",
+      "Lower Falls from Lookout Point",
+      "Open Sky over Joshua Tree",
+      "Winter on the Absaroka Range"
+    ],
+    "City Lights": [
+      "Golden Gate at Twilight",
+      "Chicago After Dark",
+      "Dallas at Dusk",
+      "Glass Pyramid at Night",
+      "Airport at Blue Hour"
+    ],
+    "Late Night Listening": [
+      "Blue Hour on the Coast",
+      "Rain on the Glass",
+      "Last Train at Dusk",
+      "Light Through Cedar",
+      "The Long Way Home"
+    ]
+  }
+}

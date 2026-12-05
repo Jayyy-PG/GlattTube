@@ -70,7 +70,7 @@ z. B. "Gaming" und "Alte Festplatte". **Ein Profil = eine eigene SQLite-Datei**
 strukturelle Isolation: eine Abfrage kann die Daten eines anderen Profils gar
 nicht sehen, weil keine Verbindung zu dessen Datei offen ist. Details, Async-
 Race-Schutz beim Profilwechsel (`services/profileSession.ts`) und Migration:
-siehe `docs/profiles-design.md`.
+siehe `src/main/services/profileSession.ts`.
 
 `services/config.ts` verwaltet die Profil-Registry (`profiles`,
 `activeProfileId`) sowie profil-spezifische Einstellungen
@@ -120,8 +120,7 @@ SQL-Prädikat funktioniert (und damit mit Pagination kompatibel ist).
   Scan bereits ermittelten Pfade statt eines `existsSync()` pro DB-Zeile.
 - **Rendering**: `useLibrary` lädt die gefilterte Liste seitenweise (500er
   Schritte, `library:list` + `library:count`) statt alles auf einmal;
-  `MediaGrid`/`SoundList` fordern bei Bedarf weitere Seiten nach. Details
-  und bewusste Einschränkungen: `docs/profiles-design.md`.
+  `MediaGrid`/`SoundList` fordern bei Bedarf weitere Seiten nach. Die Filterung bleibt an das aktive Profil gebunden.
 
 ## Medien-Verarbeitung
 
@@ -136,10 +135,10 @@ SQL-Prädikat funktioniert (und damit mit Pagination kompatibel ist).
 ## Build & Release
 
 ```bash
-npm run build          # electron-vite build + electron-builder (NSIS)
+./scripts/release-candidate/ci-package.ps1 local
 ```
 
-Ausgabe: `dist/GlattTube Setup x.y.z.exe`. Native Module
+Das Skript gibt den Pfad zum geprüften Installer und seiner Prüfsumme aus. Native Module
 (`better-sqlite3`) werden via `asarUnpack` bereitgestellt. Das geprüfte
 FFmpeg-/FFprobe-Paar und der native Prozesshelfer liegen in `resources/bin`.
 Produktionspakete verwenden die Ressourcen-Allowlist und das Manifest der

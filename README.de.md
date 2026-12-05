@@ -1,47 +1,79 @@
-<p align="center"><img src="resources/icon.svg" width="84" alt="GlattTube-Logo"></p>
+<img src="resources/icon.svg" alt="GlattTube-Logo" width="64">
 
 # GlattTube
 
-GlattTube ist eine Windows-Desktopanwendung zum Durchsuchen, Organisieren und Abspielen von Medien auf deinem PC, externen Laufwerken und erreichbaren Windows-Netzfreigaben. Füge deine vorhandenen Ordner hinzu und durchsuche sie in einer Bibliothek. Jedes Profil verwendet eine eigene SQLite-Datenbank. So kannst du deine tägliche Bibliothek und ein Archiv getrennt halten.
+GlattTube versammelt deine Videos, Fotos und Audiodateien in einer Mediathek für Windows. Durchsuche Ordner auf deinem PC, auf externen Laufwerken oder in Windows-Netzfreigaben und spiele die Dateien direkt von dort ab.
 
-[English](README.md) · [Änderungen](CHANGELOG.md) · [Codesignierungsrichtlinie](CODE_SIGNING.md)
+[English](README.md) · [Änderungen](CHANGELOG.md)
 
 ## Download
 
-**GlattTube 1.0.0 · Windows x64.** Freigegebene Installer und Prüfsummen erscheinen auf der [GitHub-Release-Seite](https://github.com/Jayyy-PG/GlattTube/releases). Der erste öffentliche Installer setzt vollständige Drittanbieterhinweise und die zugehörigen Quellcodearchive voraus. Prüfe den Installer nach der [manuellen Anleitung](CODE_SIGNING.md).
+**GlattTube 1.0.0 für Windows x64 wird zur Veröffentlichung vorbereitet.** Der öffentliche Installer und der Updatekanal stehen noch aus. Sobald der Installer freigegeben ist, findest du den Download und seine SHA-256-Prüfsumme unter [GitHub Releases](https://github.com/Jayyy-PG/GlattTube/releases). Prüfe die Datei vor der Installation anhand der [Anleitung](CODE_SIGNING.md).
+
+GlattTube ist für **Windows 11 x64** vorgesehen. Plane Speicher für die Anwendung, die Vorschaubilder und deine Exporte ein. Dein Windows-Konto braucht Zugriff auf die eingebundenen Ordner. Welche Dateien sich abspielen lassen, hängt vom Format und den enthaltenen Spuren ab.
 
 ## Funktionen
 
-- Videos, Bilder und Audio mit Vorschauen, Ordnernavigation und Suche durchsuchen.
-- Medien mit Kategorien, Tags, Favoriten und Playlists organisieren.
-- Bibliotheken mit Profilen trennen. Scans starten und unter den Hintergrundaufgaben verfolgen.
-- Videos und Audio abspielen, Bilder ansehen und unterstützte Medien lokal zuschneiden.
+### Mediathek und Kategorien
 
-Die [Screenshot-Liste](docs/SCREENSHOTS.md) nennt die vorgesehenen Aufnahmen.
+Durchsuche deine Sammlung nach Ordnern, Medientyp oder Kategorie. Finde Dateien über Titel und Tags, markiere Favoriten und erstelle Playlists. Kategorien lassen sich aus Ordnernamen ableiten, umbenennen oder zusammenführen. Die Hintergrundaufgaben zeigen den Scan-Fortschritt und weisen auf Dateien hin, die beim Scan Aufmerksamkeit erfordern.
 
-## Installation und erste Schritte
+![GlattTube-Kategorien für Architektur, Landschaften, Musik, Natur, Reisen und Fahrzeuge](docs/screenshots/categories.webp)
 
-1. Verwende Windows 11 x64 und ausreichend freien Speicher für die Anwendung, Vorschaubilder und Exporte. Dein Windows-Konto benötigt Zugriff auf eingebundene Netzordner.
-2. Vergleiche die SHA-256-Prüfsumme des Installers mit der freigegebenen Prüfsumme. Starte den Installer und wähle das Installationsverzeichnis.
-3. Öffne GlattTube, wähle oder erstelle ein Profil und füge Ordner hinzu. Der erste Scan erscheint bei den Hintergrundaufgaben.
-4. Wenn du zuvor 4.0.1 verwendet hast, folge der [Anleitung für den manuellen Wechsel](docs/RELEASING.md). Die Anwendungsdaten liegen unter `%APPDATA%\glatttube`.
+### Wiedergabe
+
+Öffne Videos und Bilder direkt aus der Mediathek. Im eingebauten Player kannst du zur gewünschten Stelle springen und bei unterstützten Dateien die Audiospur wechseln. Für Musik und andere Aufnahmen gibt es eine eigene Audioliste.
+
+![GlattTube-Videoplayer mit einer Winterlandschaft aus der Absaroka Range](docs/screenshots/player.webp)
+
+<details>
+<summary>Audioansicht</summary>
+
+![GlattTube-Audioansicht mit fünf Demostücken](docs/screenshots/audio.webp)
+
+</details>
+
+### Profile und Einstellungen
+
+Halte deine tägliche Mediathek und dein Archiv in separaten Profilen. Jedes Profil hat eine eigene SQLite-Datenbank, Ordnerliste und anpassbare Darstellung. Archivprofile aktualisierst du mit einem manuellen Scan. In den Einstellungen verwaltest du Bibliotheksordner, Sichtbarkeit und Wartung.
+
+![GlattTube-Profilmenü mit vier Demoprofilen](docs/screenshots/profiles.webp)
+
+![GlattTube-Einstellungen mit der Ordner- und Kategorienverwaltung](docs/screenshots/settings.webp)
+
+### Bearbeitungsmodus
+
+Im Bearbeitungsmodus kannst du unterstützte Medien zuschneiden oder komprimieren sowie Dateien umbenennen, verschieben oder kopieren. Dateiaktionen greifen auf die in der Mediathek angezeigten Dateien zu.
+
+<details>
+<summary>Werkzeuge im Bearbeitungsmodus</summary>
+
+![GlattTube-Leiste im Bearbeitungsmodus mit Zuschneiden, Komprimieren, Verschieben und Kopieren](docs/screenshots/editmode.webp)
+
+</details>
+
+## Aus dem Quellcode bauen
+
+Du brauchst Windows x64, Node.js 24, Git, PowerShell 7, Python 3 und die Visual Studio Build Tools mit C++-Desktop-Workload und einem Windows SDK. Der Build verwendet zudem den C#-Compiler des Windows .NET Framework. Führe die Befehle in einem sauberen Checkout aus.
+
+```powershell
+./scripts/release-candidate/ci-prepare.ps1
+npm run typecheck
+./scripts/release-candidate/ci-package.ps1 local
+```
+
+Das erste Skript installiert die gepinnten Abhängigkeiten, baut die nativen Komponenten und prüft die Medientools. Solange die FFmpeg-Dateien auf GitHub ausstehen, übergib mit `FFMPEG_RUNTIME_ARCHIVE` den Pfad zum geprüften lokalen ZIP. Das Paketierungsskript gibt Pfad und Prüfsumme des lokalen Installers aus. [Entwicklung und Tests](CONTRIBUTING.md) · [FFmpeg-Quellen](docs/FFMPEG_SOURCE.md)
+
+## Architektur
+
+Die Oberfläche verwendet **React, TypeScript, Tailwind CSS und Zustand**. Eine typisierte Electron-Preload-Schnittstelle verbindet den Renderer in der Sandbox mit dem Hauptprozess. Der Hauptprozess verwaltet SQLite mit **better-sqlite3**, steuert Scans und Dateioperationen und startet die separaten **FFmpeg- und FFprobe-Programme** für Vorschauen und Medienverarbeitung. **electron-vite** bündelt die App. **electron-builder mit NSIS** erstellt den Installer. [Architekturübersicht](ARCHITECTURE.md)
 
 ## Updates und Datenschutz
 
-Unter **Einstellungen → Updates & Hilfe** siehst du Version und Update-Status. Ein freigegebener Updatekanal sucht nach stabilen Versionen. Download und Installation erfordern eine Bestätigung. Vor der Installation prüft GlattTube das Ed25519-signierte Manifest und die vollständige Installationsdatei anhand der signierten SHA-512-Prüfsumme. Windows kann für den Installer einen unbekannten Herausgeber anzeigen. Details stehen in der [Codesignierungsrichtlinie](CODE_SIGNING.md). Bei Builds mit deaktiviertem Kanal erfolgt das Update manuell über die Release-Seite.
+Das Updateverfahren ist für Release-Builds vorgesehen. GlattTube prüft das Update-Manifest mit Ed25519 und den vollständigen Installer anhand der signierten SHA-512-Prüfsumme. Download und Installation erfordern eine Bestätigung. Der Installer besitzt keine Authenticode-Signatur. Windows kann deshalb einen unbekannten Herausgeber oder eine SmartScreen-Warnung anzeigen. [Codesignierungsrichtlinie](CODE_SIGNING.md)
 
-Bibliotheksdaten, Einstellungen und Vorschaubilder bleiben lokal. Der freigegebene Updatekanal verbindet sich mit GitHub. Die [Datenschutzhinweise](PRIVACY.md) erläutern Speicherorte, Netzwerkzugriffe und das Löschen lokaler Daten.
-
-## Entwicklung
-
-Electron beherbergt einen sandboxed React-Renderer und einen TypeScript-Hauptprozess. Eine typisierte Preload-Schnittstelle verbindet die Oberfläche mit profilgebundenen Handlern. Der Hauptprozess koordiniert SQLite, Scans, Dateiaktionen und überwachte FFmpeg-/FFprobe-Prozesse. Der Windows-Build verwendet electron-vite, electron-builder und NSIS.
-
-Verwende Windows x64, Node.js 24, Python 3 und Visual Studio Build Tools mit C++-Desktop-Workload und Windows SDK. Die [Entwicklungsanleitung](CONTRIBUTING.md) erklärt Abhängigkeiten, Tests und Installer-Build. Die [Architekturübersicht](ARCHITECTURE.md) beschreibt Prozessgrenzen und Zuständigkeiten.
-
-## Bekannte Einschränkungen
-
-Die Medienunterstützung hängt von den Spuren einer Datei und der Windows-Umgebung ab. Bei unklaren MPEG-Dateien kannst du im Medienmenü den Typ erneut prüfen oder selbst zuordnen. Laufwerke und Freigaben lassen sich erst nach Wiederverbindung scannen. Windows auf ARM, macOS und Linux gehören nicht zu den geprüften Buildzielen.
+Profile, Einstellungen, Wiedergabeverlauf und Vorschaubilder liegen lokal unter `%APPDATA%\glatttube`. GlattTube greift auf die von dir ausgewählten Ordner zu. Ein aktivierter Updatekanal kontaktiert GitHub für Release-Informationen und angeforderte Downloads. [Datenschutzhinweise](PRIVACY.md)
 
 ## Lizenz
 
-Der eigene GlattTube-Quellcode steht unter der [MIT-Lizenz](LICENSE). Mitgelieferte Komponenten, darunter die separaten FFmpeg-Programme, behalten ihre eigenen Lizenzbedingungen. Siehe [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md).
+Der eigene GlattTube-Quellcode steht unter der [MIT-Lizenz](LICENSE). Mitgelieferte Komponenten, darunter die separaten FFmpeg-Programme, behalten ihre eigenen Lizenzbedingungen. Die Screenshots zeigen dokumentierte Demomedien. [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md) · [Quellen der Produktaufnahmen](docs/demo-library/SOURCES.md)

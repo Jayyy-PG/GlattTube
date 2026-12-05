@@ -66,6 +66,13 @@ assert.doesNotMatch(renderer,/Release Candidate|Private Pilot|Testkopie|4\.0\.0-
 const runtime=JSON.parse(fs.readFileSync(path.join(root,'source/resources/ffmpeg-runtime.json'))),nativeFiles={};
 for(const name of runtime.binaries){const relative='resources/bin/ffmpeg/'+name;assert.equal(sha(path.join(app,relative)),runtime.binarySha256[name]);nativeFiles[relative]=sha(path.join(app,relative));}
 for(const name of ['LICENSE','README.txt','provenance.json'])assert.equal(fs.readFileSync(path.join(app,'resources/bin/ffmpeg',name),'utf8').replace(/\r\n/g,'\n'),fs.readFileSync(path.join(root,'source/resources/bin/ffmpeg',name),'utf8').replace(/\r\n/g,'\n'),'Committed license/provenance text differs: '+name);
+const pins=require('../../resources/licenses/nsis-inputs.json');
+assert.equal(manifest.nsis.version,'3.13');
+assert.equal(manifest.nsis.archiveSha256,pins.toolset.sha256);
+assert.deepEqual(manifest.nsis.binaries,pins.binaries);
+assert.equal(manifest.nsis.shell.sourceSha256,sha(path.join(root,'source/scripts/release-candidate/nsis-shell/shell.cpp')));
+assert.equal(manifest.installerSourcesSha256,sha(path.join(artifacts,'installer-sources.tar.gz')));
+const elevate='resources/elevate.exe';assert.equal(sha(path.join(app,elevate)),pins.binaries['elevate.exe']);nativeFiles[elevate]=sha(path.join(app,elevate));
 const addon='resources/app.asar.unpacked/node_modules/better-sqlite3/prebuilds/win32-x64.node';assert.equal(sha(path.join(app,addon)),sha(path.join(repo,'node_modules/better-sqlite3/prebuilds/win32-x64.node')));nativeFiles[addon]=sha(path.join(app,addon));
 assert.equal(sha(path.join(app,'resources/bin/media-runner.exe')),sha(path.join(repo,'resources/bin/media-runner.exe')));nativeFiles['resources/bin/media-runner.exe']=sha(path.join(app,'resources/bin/media-runner.exe'));
 // Verify every ASAR file digest, the header hash embedded in the PE, and fuses.
@@ -89,7 +96,9 @@ async function mainCheck(){
  const payloads=[];function find(folder){for(const entry of fs.readdirSync(folder,{withFileTypes:true})){const file=path.join(folder,entry.name);if(entry.isDirectory())find(file);else if(/app-64\.7z$/.test(entry.name))payloads.push(file);}}find(inspect);
  let payload=inspect;if(!fs.existsSync(path.join(payload,'resources/app.asar'))){assert.equal(payloads.length,1);payload=fs.mkdtempSync(path.join(root,'payload-inspection-'));run(['x','-y','-o'+payload,payloads[0]],'payload-extract');}
  for(const relative of ['GlattTube.exe','resources/app.asar',...Object.keys(nativeFiles)])assert.equal(sha(path.join(payload,relative)),sha(path.join(app,relative)),'Installer payload differs: '+relative);
- const result={pass:true,commit,version:metadata.version,buildVersion:values.FileVersion,setup:manifest.setup,sha256:sha(manifest.setup),asarSha256:sha(archive),appId:config.appId,upgradeGuid:defs.defines.APP_GUID,installationPathPolicy:'Preserve existing NSIS directory; manual upgrade not executed',userData:'%APPDATA%\\glatttube',publicUpdatesDisabled:!manifest.publicUpdates,allAsarIntegrityFiles:integrityFiles,embeddedAsarIntegrity:true,fusesVerified:true,installerArchiveVerified:true,embeddedPayloadMatches:true,sourceArchiveSha256:manifest.sourceArchiveSha256,nativeFiles,appExecuted:false,installerExecuted:false,productionDataAccess:false,backups:false,guiUpgradeTest:false,signed:manifest.signed};
+ const uninstaller=fs.readdirSync(inspect).find(name=>/^Uninstall .+\.exe$/i.test(name));
+ if(uninstaller)assert.equal(sha(path.join(inspect,uninstaller)),sha(path.join(root,'verified-uninstaller.exe')));
+ const result={pass:true,commit,version:metadata.version,buildVersion:values.FileVersion,setup:manifest.setup,sha256:sha(manifest.setup),asarSha256:sha(archive),appId:config.appId,upgradeGuid:defs.defines.APP_GUID,installationPathPolicy:'Preserve existing NSIS directory; manual upgrade not executed',userData:'%APPDATA%\\glatttube',publicUpdatesDisabled:!manifest.publicUpdates,allAsarIntegrityFiles:integrityFiles,embeddedAsarIntegrity:true,fusesVerified:true,installerArchiveVerified:true,embeddedPayloadMatches:true,sourceArchiveSha256:manifest.sourceArchiveSha256,nativeFiles,nsis:manifest.nsis,installerSourcesSha256:manifest.installerSourcesSha256,appExecuted:false,installerExecuted:false,productionDataAccess:false,backups:false,guiUpgradeTest:false,signed:manifest.signed};
  fs.writeFileSync(path.join(artifacts,'CHECKS.json'),JSON.stringify(result,null,2));console.log('FINAL_INSTALLER_VERIFIED='+manifest.setup);console.log('SHA256='+result.sha256);
 }
 mainCheck().catch(error=>{console.error(error);process.exitCode=1});

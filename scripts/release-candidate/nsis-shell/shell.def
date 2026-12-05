@@ -1,0 +1,5 @@
+LIBRARY WinShell
+EXPORTS
+    SetLnkAUMI
+    UninstAppUserModelId
+    UninstShortcut

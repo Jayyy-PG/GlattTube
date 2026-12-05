@@ -29,7 +29,7 @@ Das neue Repository `Jayyy-PG/GlattTube` mit der ID `1484512246` ist laut Eigent
 
 ## Später öffentlich freigeben
 
-1. Ergänze die drei [Produktscreenshots](SCREENSHOTS.md). Aktiviere MFA, private Sicherheitsmeldungen und den Schutz für `main`. Stelle das Repository erst bei deiner Freigabe öffentlich. Nutze die kostenlosen Standard-Runner und lass kostenpflichtiges Mehrkontingent aus.
+1. Prüfe die Produktaufnahmen in beiden READMEs und ihre [Mediencredits](demo-library/SOURCES.md). Aktiviere MFA, private Sicherheitsmeldungen und den Schutz für `main`. Stelle das Repository erst bei deiner Freigabe öffentlich. Nutze die kostenlosen Standard-Runner und lass kostenpflichtiges Mehrkontingent aus.
 2. Lege unter **Settings → Environments** die Umgebung `windows-release` an und beschränke Deployments auf `main`. Melde dich in der offiziellen GitHub CLI an. Registriere den lokal vorbereiteten Ed25519-Schlüssel als derselbe Windows-Benutzer, unter dessen Konto der Schlüssel erstellt wurde.
 
    ```powershell

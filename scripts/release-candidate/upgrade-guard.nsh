@@ -1,3 +1,11 @@
+; Keep the exact uninstaller produced by the compiler without executing its
+; intermediate installer. The output path is assigned by electron-builder.
+!macro customHeader
+  !ifdef BUILD_UNINSTALLER
+    !uninstfinalize 'copy /B "%1" "${UNINSTALLER_OUT_FILE}"' = 0
+  !endif
+!macroend
+
 ; Local packaging only. Refuse apparent success if old program files cannot
 ; be removed; standard --updated / KEEP_APP_DATA semantics remain in force.
 !macro LOCAL_CHECK_OLD_UNINSTALL

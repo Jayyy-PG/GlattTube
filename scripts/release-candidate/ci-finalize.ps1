@@ -20,7 +20,7 @@ try {
 }
 node scripts/release-candidate/check.cjs --final-release
 New-Item -ItemType Directory -Path 'release-artifacts' | Out-Null
-foreach ($file in @($name, "$name.blockmap", 'latest.yml', 'latest.yml.sig')) {
+foreach ($file in @($name, "$name.blockmap", 'latest.yml', 'latest.yml.sig', 'installer-sources.tar.gz')) {
   Copy-Item -LiteralPath (Join-Path $artifacts $file) -Destination 'release-artifacts'
 }
 foreach ($file in @('THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_LICENSES.txt')) {
