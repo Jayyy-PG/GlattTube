@@ -1,0 +1,123 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.5;
+  background: rgb(var(--bg-rgb));
+  color: rgb(var(--text-rgb));
+  -webkit-font-smoothing: antialiased;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--line-rgb));
+  border-radius: 5px;
+}
+
+/* Hide the native fullscreen button: we fullscreen the whole player frame
+   (so the prev/next arrows and action bar stay visible) via our own control. */
+video::-webkit-media-controls-fullscreen-button {
+  display: none;
+}
+
+/* The player frame goes fullscreen â€” make it truly fill the screen, cleanly. */
+:fullscreen {
+  max-width: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+@layer base {
+  button, input, select, textarea { font-family: inherit; font-size: inherit; }
+  button, [role='button'] { touch-action: manipulation; }
+  button:not(:disabled), summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid rgb(var(--accent-text-rgb)); outline-offset: 2px; }
+  input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color: rgb(var(--accent-rgb)); }
+  input, textarea { user-select: text; }
+  ::selection { background: rgb(var(--accent-rgb) / .25); }
+}
+
+@layer components {
+  .toolbar.filter-toolbar { container: library-filters / inline-size; display: block; min-width: 0; }
+  .filter-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'category source' 'sort manage'; gap: 8px; align-items: center; }
+  .category-fields { display: contents; }
+  .category-select { grid-area: category; }
+  .source-select { grid-area: source; }
+  .category-management { grid-area: manage; min-width: 0; }
+  .category-management > button { white-space: nowrap; padding-inline: 8px; }
+  .filter-sort { grid-area: sort; display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 4px; min-width: 0; }
+  .filter-controls .select-trigger { width: 100%; height: var(--control-size); min-height: var(--control-size); padding-block: 0; font-size: 13px; }
+  .filter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 6px; min-width: 0; }
+  .filter-chips > button { max-width: 100%; min-width: 0; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-3 text-[13px] font-medium transition-colors disabled:opacity-40; min-height: var(--control-size); }
+  .btn-primary { @apply btn bg-accent border-accent; color: var(--on-accent); }
+  .btn-primary:hover:not(:disabled) { background: rgb(var(--accent-hover-rgb)); }
+  .btn-secondary { @apply btn bg-panel2 text-text hover:bg-line/50; }
+  .icon-button { @apply inline-flex shrink-0 items-center justify-center rounded-lg text-dim hover:text-text hover:bg-panel2 disabled:opacity-40; width: 34px; height: 34px; }
+  .field { @apply rounded-lg border border-line bg-panel2 px-3 py-2 text-text placeholder:text-dim; min-height: var(--control-size); }
+  .field:focus { @apply border-accent; }
+  .menu { @apply rounded-lg border border-line bg-panel p-1.5 text-text; box-shadow: var(--shadow-overlay); }
+  .menu-item { @apply flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-[13px] hover:bg-panel2; min-height: 34px; }
+  .page-heading { @apply text-2xl font-semibold tracking-tight; line-height: 1.25; }
+  .toolbar { @apply flex flex-wrap items-center gap-2 border-b border-line px-5 py-2; }
+  .sidebar-label { @apply text-[11px] font-semibold uppercase tracking-wider text-dim; }
+  .nav-item { @apply relative flex w-full items-center gap-3 rounded-lg px-3 text-left text-[14px] text-dim hover:bg-panel2 hover:text-text; min-height: 40px; }
+  .nav-item[aria-current='page'] { @apply bg-accent/10 text-accent; }
+  .nav-item[aria-current='page']::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: rgb(var(--accent-rgb)); }
+  .app-sidebar { width: var(--sidebar-width); min-width: 0; }
+  .app-sidebar[data-collapsed='true'] { width: 64px; }
+  .app-sidebar[data-collapsed='true'] .nav-label { display: none; }
+  .app-sidebar[data-collapsed='true'] .nav-item { justify-content: center; padding: 0; }
+  .search-shell:focus-within { border-color: rgb(var(--accent-rgb)); box-shadow: 0 0 0 1px rgb(var(--accent-rgb)); }
+  .search-shell input:focus-visible { outline: none; }
+  .select-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; max-width: 100%; text-align: left; cursor: pointer; }
+  .select-trigger:hover:not(:disabled), .select-trigger[aria-expanded='true'] { border-color: rgb(var(--accent-rgb)); }
+  .select-trigger:disabled { opacity: .4; }
+  .select-trigger > svg { flex-shrink: 0; }
+  .select-popup { z-index: 240; overflow-y: auto; overscroll-behavior: contain; }
+  .select-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px; min-height: 36px; cursor: pointer; }
+  .select-option[data-active='true'] { background: rgb(var(--panel2-rgb)); outline: 1px solid rgb(var(--line-rgb)); outline-offset: -1px; }
+  .select-option[aria-selected='true'] { color: rgb(var(--accent-text-rgb)); background: rgb(var(--accent-rgb) / .14); }
+  .scan-progress { appearance: none; border: 0; border-radius: 8px; overflow: hidden; background: rgb(var(--panel2-rgb)); accent-color: rgb(var(--accent-rgb)); }
+  .scan-progress::-webkit-progress-bar { background: rgb(var(--panel2-rgb)); border-radius: 8px; }
+  .scan-progress::-webkit-progress-value { background: rgb(var(--accent-rgb)); border-radius: 8px; }
+  .scan-progress:indeterminate { background: linear-gradient(90deg, transparent 25%, rgb(var(--accent-rgb)) 50%, transparent 75%) rgb(var(--panel2-rgb)); background-size: 200% 100%; animation: scan-pulse 2s linear infinite; }
+}
+
+@container library-filters (min-width: 780px) {
+  .filter-controls { grid-template-columns: minmax(160px, 280px) minmax(150px, 240px) 214px 172px; grid-template-areas: 'category source sort manage'; }
+}
+@media (max-width: 1100px) { :root { --sidebar-width: 208px; } }
+
+@keyframes scan-pulse { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

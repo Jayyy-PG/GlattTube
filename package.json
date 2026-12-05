@@ -1,0 +1,108 @@
+{
+  "name": "glatttube",
+  "version": "1.0.0",
+  "description": "GlattTube – lokaler Medien-Browser",
+  "author": "GlattTube",
+  "license": "MIT",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build && electron-builder --config electron-builder.config.cjs --win --x64",
+    "build:portable": "electron-vite build && electron-builder --config electron-builder.config.cjs --win portable --x64",
+    "release": "node -e \"throw new Error('Public release requires explicit approval; no publish configured')\"",
+    "test": "vitest run && node scripts/run-native-tests.mjs",
+    "test:unit": "vitest run",
+    "test:native": "node scripts/run-native-tests.mjs",
+    "bench:sqlite": "node scripts/bench-sqlite.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.json",
+    "icon": "node scripts/make-icon.mjs",
+    "runtime:ffmpeg": "node scripts/provision-ffmpeg.cjs",
+    "runtime:sqlite": "node scripts/rebuild-sqlite.cjs",
+    "runtime:media-runner": "node scripts/build-media-runner.cjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.0.3",
+    "chokidar": "^3.6.0",
+    "electron-updater": "6.8.11",
+    "js-yaml": "4.3.2",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "4.2.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "autoprefixer": "^10.4.0",
+    "electron": "45.2.1",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "jsdom": "26.1.0",
+    "png-to-ico": "^3.0.1",
+    "postcss": "8.5.32",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.5.0",
+    "vite": "7.3.7",
+    "vite-node": "5.3.0",
+    "vitest": "5.1.0"
+  },
+  "build": {
+    "buildVersion": "1.0.0.0",
+    "appId": "com.glatttube.app",
+    "productName": "GlattTube",
+    "copyright": "Copyright © 2026 Jayyy-PG",
+    "electronFuses": {
+      "runAsNode": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "logo.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "files": [
+      "package.json",
+      "logo.ico"
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/prebuilds/win32-x64.node"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "ffmpeg/ffmpeg.exe",
+          "ffmpeg/ffprobe.exe",
+          "ffmpeg/LICENSE",
+          "ffmpeg/README.txt",
+          "ffmpeg/provenance.json",
+          "media-runner.exe"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "publish": null
+  }
+}

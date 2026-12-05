@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  --bg-rgb: 16 18 22;
+  --panel-rgb: 23 26 32;
+  --panel2-rgb: 29 34 42;
+  --line-rgb: 52 60 72;
+  --text-rgb: 238 242 247;
+  --dim-rgb: 169 180 195;
+  /* Original M3 GlattTube red. Lighter ink is for small text on graphite. */
+  --brand-rgb: 214 58 58;
+  --accent-rgb: var(--brand-rgb);
+  --accent-text-rgb: 245 138 138;
+  --accent-hover-rgb: 193 52 52;
+  --danger-rgb: 255 138 138;
+  --success-rgb: 117 212 160;
+  --edit-rgb: 174 83 25;
+  --edit-text-rgb: 250 173 112;
+  --edit-hover-rgb: 151 69 17;
+  --success: rgb(var(--success-rgb));
+  --warning: #f2c66d;
+  --on-accent: #ffffff;
+  --hover: #252c36;
+  --font-ui: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --control-size: 34px;
+  --radius-control: 8px;
+  --radius-dialog: 12px;
+  --shadow-overlay: 0 16px 48px #0007, 0 2px 8px #0004;
+  --sidebar-width: 264px;
+}
+
+/* Scope editing accents to mode controls and selection; brand/status colors stay stable. */
+.area-edit .edit-accent,
+.area-edit [data-media-id]:has(button[aria-pressed='true'][aria-label^='Abwählen']) {
+  --accent-rgb: var(--edit-rgb);
+  --accent-text-rgb: var(--edit-text-rgb);
+  --accent-hover-rgb: var(--edit-hover-rgb);
+  --on-accent: #ffffff;
+}
+@media (min-width: 1200px) { :root { --sidebar-width: 272px; } }

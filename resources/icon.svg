@@ -1,0 +1,26 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141a20"/>
+      <stop offset="1" stop-color="#0c1014"/>
+    </linearGradient>
+    <radialGradient id="dotGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d63a3a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#d63a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#283038" stroke-width="3"/>
+
+  <!-- glow behind the dot -->
+  <circle cx="398" cy="330" r="80" fill="url(#dotGlow)"/>
+
+  <g font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="250" letter-spacing="-12">
+    <text x="96" y="338" fill="#d63a3a">G</text>
+    <text x="250" y="338" fill="#ffffff">T</text>
+  </g>
+
+  <!-- brand dot -->
+  <circle cx="398" cy="330" r="26" fill="#d63a3a"/>
+</svg>

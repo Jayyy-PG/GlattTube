@@ -1,0 +1,7 @@
+// Windows compiler CLI only. No installer, UI or dependency download.
+const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=require('crypto'),repo=path.resolve(__dirname,'..')
+const source=path.join(repo,'resources/native/media-runner.cs'),root=fs.mkdtempSync(path.join(repo,'.superpowers/media-runner-build-')),binary=path.join(root,'media-runner.exe'),compiler=path.join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/csc.exe')
+const args=['/nologo','/target:exe','/platform:x64','/reference:System.Runtime.Serialization.dll','/out:'+binary,source],run=cp.spawnSync(compiler,args,{windowsHide:true,encoding:'utf8',timeout:60000})
+fs.writeFileSync(path.join(root,'compiler.log'),(run.stdout||'')+(run.stderr||''));if(run.error||run.status!==0)throw Error('Media runner compile failed: '+root)
+const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),receipt={sourceSha256:hash(source),sha256:hash(binary),compiler,args,framework:'Windows .NET Framework v4',architecture:'x64',sourceBuilt:true}
+const target=path.join(repo,'resources/bin/media-runner.exe');if(fs.existsSync(target))fs.copyFileSync(target,path.join(root,'previous.exe'));fs.copyFileSync(binary,target);fs.writeFileSync(path.join(repo,'resources/native/media-runner-build.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify({pass:true,root,...receipt},null,2))

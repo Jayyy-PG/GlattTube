@@ -1,0 +1,10 @@
+{
+  "nsis": "3.0.4.1",
+  "pluginResources": "3.4.1",
+  "redistributionDocsComplete": false,
+  "outstanding": [
+    "WinShell redistribution terms for the matched DLL",
+    "Redistribution terms for the byte-matched nsProcess 1.6 Unicode archive",
+    "Final installer notice and corresponding source bundle, including the elevation helper"
+  ]
+}

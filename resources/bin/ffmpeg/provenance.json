@@ -1,0 +1,39 @@
+{
+  "version": "9.1-glatttube1",
+  "platform": "win32",
+  "architecture": "x64",
+  "provider": "GlattTube source build",
+  "source": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz",
+  "archive": "https://github.com/Jayyy-PG/GlattTube/releases/download/ffmpeg-source-91a20261120/ffmpeg-9.1-glatttube1-win64.zip",
+  "sha256": "333e4dc1080eda02d904fc51773fee64a79b81460a2c96d6fe9e35e190abc80d",
+  "sourceReleaseTag": "ffmpeg-source-91a20261120",
+  "correspondingSourceSha256": "5de0352f75cb1c798ebabf58b9e7190f3f4da4f188d97f8710ff075901bb73df",
+  "license": "GPL-3.0-or-later (FFmpeg configured with GPL and version 3 enabled)",
+  "binaryDirectory": "resources/bin/ffmpeg",
+  "binaries": [
+    "ffmpeg.exe",
+    "ffprobe.exe"
+  ],
+  "binarySha256": {
+    "ffmpeg.exe": "fd6a180b6db8e4f75d0e4f74a9685fcd638528d0f9d3cfd6b21fbc5f32c4dc49",
+    "ffprobe.exe": "b109ff25223684f82f08d3e1c1a4b4eef41d8c6f21536ba9ed1c17022ede7b78"
+  },
+  "compiler": "MinGW GCC 13.2.0",
+  "verifiedArchiveSha256": "333e4dc1080eda02d904fc51773fee64a79b81460a2c96d6fe9e35e190abc80d",
+  "checks": [
+    {
+      "name": "ffmpeg.exe",
+      "version": "ffmpeg version 9.1-glatttube1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "sha256": "fd6a180b6db8e4f75d0e4f74a9685fcd638528d0f9d3cfd6b21fbc5f32c4dc49",
+      "compiler": "built with gcc 13.2.0 (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8)",
+      "configuration": "configuration: --prefix=/glatttube/ffmpeg --target-os=mingw32 --arch=x86_64 --cc=x86_64-w64-mingw32-gcc --ar=ar --ranlib=ranlib --disable-autodetect --enable-gpl --enable-version3 --enable-static --disable-shared --disable-network --disable-ffplay --disable-doc --disable-debug --disable-pthreads --enable-w32threads --disable-indevs --enable-indev=lavfi --disable-outdevs --disable-protocols --enable-protocol='file,crypto,data,pipe' --enable-libx264 --enable-libmp3lame --enable-libvpx --enable-libopus --enable-libvorbis --enable-zlib --pkg-config-flags=--static --extra-cflags=-I../prefix/include --extra-ldflags='-L../prefix/lib -static' --extra-version=glatttube1"
+    },
+    {
+      "name": "ffprobe.exe",
+      "version": "ffprobe version 9.1-glatttube1 Copyright (c) 2007-2026 the FFmpeg developers",
+      "sha256": "b109ff25223684f82f08d3e1c1a4b4eef41d8c6f21536ba9ed1c17022ede7b78",
+      "compiler": "built with gcc 13.2.0 (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8)",
+      "configuration": "configuration: --prefix=/glatttube/ffmpeg --target-os=mingw32 --arch=x86_64 --cc=x86_64-w64-mingw32-gcc --ar=ar --ranlib=ranlib --disable-autodetect --enable-gpl --enable-version3 --enable-static --disable-shared --disable-network --disable-ffplay --disable-doc --disable-debug --disable-pthreads --enable-w32threads --disable-indevs --enable-indev=lavfi --disable-outdevs --disable-protocols --enable-protocol='file,crypto,data,pipe' --enable-libx264 --enable-libmp3lame --enable-libvpx --enable-libopus --enable-libvorbis --enable-zlib --pkg-config-flags=--static --extra-cflags=-I../prefix/include --extra-ldflags='-L../prefix/lib -static' --extra-version=glatttube1"
+    }
+  ]
+}

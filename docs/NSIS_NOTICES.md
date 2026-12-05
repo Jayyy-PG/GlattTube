@@ -1,0 +1,14 @@
+# NSIS installer licensing evidence
+
+The Windows installer uses electron-builder's pinned NSIS `3.0.4.1` and plugin resources `3.4.1`. The two pin identifiers refer to the packaging tools, independent of the application licence. This inventory identifies files in the Unicode plugin directory used by the Windows build. These hashes establish the binary comparison. They do not grant redistribution rights.
+
+| Plugin | SHA-256 of the pinned x86 Unicode DLL | Upstream evidence |
+| --- | --- | --- |
+| Nsis7z | `b393f05e8ff919ef071181050e1873c9a776e1a0ae8329aefff7007d0cadf592` | Byte-identical to the upstream 19.00 archive. The archive supplies the plug-in sources, project files and licence. The matching LZMA SDK licence and original 7-Zip 19.00 base source are in the local evidence set. [Nsis7z](https://nsis.sourceforge.io/Nsis7z_plug-in) |
+| StdUtils | `b72e9013a6204e9f01076dc38dabbf30870d44dfc66962adbf73619d4331601e` | Byte-identical to the author's 1.14 Windows archive. The matching source archive is available. LGPL-2.1-or-later with the author's exception for compiled NSIS scripts. [StdUtils 1.14](https://github.com/lordmulder/stdutils/releases/tag/1.14) |
+| UAC | `2f7f8fc05dc4fd0d5cda501b47e4433357e887bbfed7292c028d99c73b52dc08` | Byte-identical to the wiki distribution with source and zlib licence. [UAC](https://nsis.sourceforge.io/UAC_plug-in) |
+| SpiderBanner | `996a259e53ca18b89ec36d038c40148957c978c0fd600a268497d4c92f882a93` | Byte-identical to the wiki distribution with included source. Preserve the source's notices. [SpiderBanner](https://nsis.sourceforge.io/SpiderBanner_plug-in) |
+| WinShell | `9be85b986ea66a6997dde658abe82b3147ed2a1a3dcb784bb5176f41d22815a6` | Byte-identical to the wiki archive. The wiki says “Freeware”. The archive contains the two DLLs and supplies no specific redistribution permission. Confirm that permission for the pinned file. [WinShell](https://nsis.sourceforge.io/WinShell_plug-in) |
+| nsProcess | `30c6c3dd3cc7fcea6e6081ce821adc7b2888542dae30bf00e881c0a105eb4d11` | The archived 2014 v1.6 nsProcessW.dll is byte-identical to the pinned DLL after renaming. The archive includes its source and author attributions. Clarify the applicable redistribution terms for that archive before release. [NsProcess](https://nsis.sourceforge.io/NsProcess_plugin) |
+
+The core NSIS terms distinguish the zlib/libpng-licensed portions from specific compression modules and their exceptions. The upstream `elevate.exe` helper travels in the application payload and must be included in the final redistribution review. Publish the matched notices and any required corresponding sources alongside the installer. [NSIS licence terms](https://nsis.sourceforge.io/License) · [Pinned resource release](https://github.com/electron-userland/electron-builder-binaries/releases/tag/nsis-resources-3.4.1)

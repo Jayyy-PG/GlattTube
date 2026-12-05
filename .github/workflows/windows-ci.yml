@@ -1,0 +1,26 @@
+name: Windows CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install locked dependencies and provision native assets
+        shell: pwsh
+        run: ./scripts/release-candidate/ci-prepare.ps1
+      - run: npm run typecheck
+      - run: npm run test
+      - run: node --test scripts/release-candidate/release-preparation.test.cjs
+      - name: Build and inspect the local Windows installer
+        shell: pwsh
+        run: ./scripts/release-candidate/ci-package.ps1 local

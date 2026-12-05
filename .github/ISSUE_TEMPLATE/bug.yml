@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible Windows issue
+title: "[Bug] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: GlattTube and Windows versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps, expected result and actual result
+      description: Use sample filenames and remove personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional evidence
+      description: Optional. Include only screenshots or files intended for public sharing.

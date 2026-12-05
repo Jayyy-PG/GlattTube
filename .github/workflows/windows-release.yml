@@ -1,0 +1,112 @@
+name: Prepare Windows release draft
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable version matching package.json
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: glatttube-release
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false && github.repository == 'Jayyy-PG/GlattTube' && github.repository_id == '1484512246'
+    runs-on: windows-2022
+    environment: windows-release
+    outputs:
+      source-tag: ${{ steps.inputs.outputs.source-tag }}
+    timeout-minutes: 40
+    env:
+      GT_RELEASE_MANIFEST_PUBLIC_KEY: ${{ vars.GLATTTUBE_UPDATE_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify release inputs and fetch matching FFmpeg source
+        id: inputs
+        shell: pwsh
+        env:
+          GT_REQUESTED_VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $package = Get-Content package.json -Raw | ConvertFrom-Json
+          if ($env:GT_REQUESTED_VERSION -cnotmatch '^(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$' -or $package.version -cne $env:GT_REQUESTED_VERSION) { throw 'Version mismatch' }
+          if ($env:GITHUB_REPOSITORY -cne 'Jayyy-PG/GlattTube' -or $env:GITHUB_REPOSITORY_ID -cne '1484512246') { throw 'Unexpected source repository' }
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA -or (git status --porcelain)) { throw 'Unexpected source checkout' }
+          if ($package.license -cne 'MIT' -or !(Test-Path -LiteralPath 'LICENSE' -PathType Leaf)) { throw 'App licence is missing from the release source' }
+          $nsis = Get-Content resources/licenses/nsis-review.json -Raw | ConvertFrom-Json
+          if ($nsis.redistributionDocsComplete -ne $true) { throw 'Pinned NSIS redistribution review is incomplete' }
+          $runtime = Get-Content resources/ffmpeg-runtime.json -Raw | ConvertFrom-Json
+          $sourceTag = $runtime.sourceReleaseTag
+          if ($sourceTag -cnotmatch '^ffmpeg-source-[a-z0-9.-]{6,64}$' -or $runtime.correspondingSourceSha256 -notmatch '^[0-9a-f]{64}$') { throw 'Missing FFmpeg corresponding source pin' }
+          $sourceRelease = gh release view $sourceTag --repo $env:GITHUB_REPOSITORY --json isDraft,isPrerelease | ConvertFrom-Json
+          if ($sourceRelease.isDraft -or !$sourceRelease.isPrerelease) { throw 'FFmpeg runtime and source must be hosted in a published prerelease' }
+          gh release download $sourceTag --repo $env:GITHUB_REPOSITORY --pattern ffmpeg-corresponding-source.tar.xz --dir resources/release
+          $source = Get-FileHash -LiteralPath 'resources/release/ffmpeg-corresponding-source.tar.xz' -Algorithm SHA256
+          if ($source.Hash -ne $runtime.correspondingSourceSha256) { throw 'FFmpeg source does not match the pinned runtime' }
+          "source-tag=$sourceTag" >> $env:GITHUB_OUTPUT
+      - run: ./scripts/release-candidate/ci-prepare.ps1
+        shell: pwsh
+      - run: npm run typecheck
+      - run: npm run test
+      - run: node --test scripts/release-candidate/release-preparation.test.cjs
+      - name: Build and inspect final NSIS installer
+        id: package
+        shell: pwsh
+        run: ./scripts/release-candidate/ci-package.ps1 release
+      - name: Sign and verify the manifest for the final installer
+        shell: pwsh
+        env:
+          GT_NORMAL_WINDOWS_ROOT: ${{ steps.package.outputs.root }}
+          GT_RELEASE_MANIFEST_KEY: ${{ secrets.GLATTTUBE_UPDATE_SIGNING_KEY }}
+        run: ./scripts/release-candidate/ci-finalize.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-windows-release
+          path: release-artifacts
+          retention-days: 1
+          if-no-files-found: error
+  draft:
+    needs: package
+    runs-on: windows-2022
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-windows-release
+          path: release-artifacts
+      - name: Create draft with verified assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GT_REQUESTED_VERSION: ${{ inputs.version }}
+          GT_FFMPEG_SOURCE_TAG: ${{ needs.package.outputs.source-tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $version = $env:GT_REQUESTED_VERSION
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version' }
+          $required = @("GlattTube-Setup-$version.exe", "GlattTube-Setup-$version.exe.blockmap", 'latest.yml', 'latest.yml.sig', 'SHA256SUMS.txt', 'ffmpeg-corresponding-source.tar.xz', 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_LICENSES.txt', 'LICENSE', 'CODE_SIGNING.md')
+          $checksums = @{}
+          foreach ($line in Get-Content -LiteralPath 'release-artifacts/SHA256SUMS.txt') {
+            if ($line -cnotmatch '^([0-9a-f]{64})  ([A-Za-z0-9_.-]+)$' -or $checksums.ContainsKey($Matches[2])) { throw 'Invalid checksum ledger' }
+            $checksums.Add($Matches[2], $Matches[1])
+          }
+          if ($env:GT_FFMPEG_SOURCE_TAG -cnotmatch '^ffmpeg-source-[a-z0-9.-]{6,64}$') { throw 'Unexpected FFmpeg source tag' }
+          gh release download $env:GT_FFMPEG_SOURCE_TAG --repo $env:GITHUB_REPOSITORY --pattern ffmpeg-corresponding-source.tar.xz --dir release-artifacts
+          foreach ($name in $required + @('release-notes.md')) {
+            if ($name -eq 'SHA256SUMS.txt') { continue }
+            $hash = Get-FileHash -LiteralPath (Join-Path 'release-artifacts' $name) -Algorithm SHA256
+            if ($hash.Hash -ne $checksums[$name]) { throw "Artifact hash mismatch: $name" }
+          }
+          $files = foreach ($name in $required) { (Get-Item -LiteralPath (Join-Path 'release-artifacts' $name)).FullName }
+          gh release create "v$version" --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --draft --title "GlattTube $version" --notes-file 'release-artifacts/release-notes.md' @files
