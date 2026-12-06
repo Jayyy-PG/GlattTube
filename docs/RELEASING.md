@@ -18,6 +18,8 @@
 
 If an installed build has no trusted key or expects the earlier Windows certificate policy, bootstrap it with the first approved installer manually. For routine key rotation, use an explicitly reviewed transition that existing clients can authenticate and that installs the next trusted key. The single-key workflow requires adaptation for that transition. If a key is lost or compromised, stop the channel and use a separately verified manual installer with a new public key.
 
+Use the [Windows acceptance checklist](WINDOWS_ACCEPTANCE.md) for the offline Sandbox checks and save the report before approving the release draft.
+
 ## Manual 4.0.1 to 1.0.0 transition
 
 Verify the installer, finish file operations and close GlattTube. Run the installer manually into the existing installation directory. App ID `com.glatttube.app`, NSIS identity and `%APPDATA%\glatttube` are retained. After launch, confirm the version and check existing profiles, categories, favourites and playlists. Verify this sequence first with disposable media and data in an isolated VM. The stable updater rejects downgrades.

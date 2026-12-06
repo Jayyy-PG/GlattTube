@@ -6,6 +6,8 @@ GlattTube brings the videos, photos and audio you already have into one Windows 
 
 [Deutsch](README.de.md) · [Changelog](CHANGELOG.md)
 
+![GlattTube library with a grid of video, photo and audio thumbnails](docs/screenshots/library.webp)
+
 ## Download
 
 **GlattTube 1.0.0 for Windows x64 is in release preparation.** The public installer and update feed are pending. When the installer is published, the [GitHub Releases page](https://github.com/Jayyy-PG/GlattTube/releases) will provide the download and SHA-256 checksum. Follow the [verification instructions](CODE_SIGNING.md) before running it.

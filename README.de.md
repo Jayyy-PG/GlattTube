@@ -6,6 +6,8 @@ GlattTube versammelt deine Videos, Fotos und Audiodateien in einer Mediathek fü
 
 [English](README.md) · [Änderungen](CHANGELOG.md)
 
+![GlattTube-Mediathek mit Vorschaubildern für Videos, Fotos und Audiodateien](docs/screenshots/library.webp)
+
 ## Download
 
 **GlattTube 1.0.0 für Windows x64 wird zur Veröffentlichung vorbereitet.** Der öffentliche Installer und der Updatekanal stehen noch aus. Sobald der Installer freigegeben ist, findest du den Download und seine SHA-256-Prüfsumme unter [GitHub Releases](https://github.com/Jayyy-PG/GlattTube/releases). Prüfe die Datei vor der Installation anhand der [Anleitung](CODE_SIGNING.md).
