@@ -29,7 +29,7 @@ import { listOperations, operationOutcome } from './profileSession'
 import { createWatcherTask, updateWatcherTask, stopWatcherTask } from './profileSession'
 
 // Reconciliation runs while the UI is active. Bound its synchronous SQLite work per turn.
-const RECONCILIATION_BATCH_SIZE = 64
+const RECONCILIATION_BATCH_SIZE = 16
 
 let watcher: WatcherTransport | null = null
 let watchedRoots: string[] = []

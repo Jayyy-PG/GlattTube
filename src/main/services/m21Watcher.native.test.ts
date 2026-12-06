@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import fs from 'fs'
-import { join } from 'path'
+import { join, parse } from 'path'
 import type { BrowserWindow } from 'electron'
 import { startWatcher, stopWatcher, getWatcherStatus } from './watcher'
 import { WatcherTransport, watcherWorkerCount } from './watcherTransport'
@@ -69,7 +69,12 @@ describe('M2.1 real watcher regressions', () => {
     db.exec('CREATE TEMP TRIGGER scan_write AFTER INSERT ON scan_file_state BEGIN SELECT record_scan_write(); END')
     const originalTransaction = db.transaction.bind(db)
     let batches = 0, totalBatchMs = 0, maxBatchMs = 0
-    vi.spyOn(db, 'transaction').mockImplementation(fn => new Proxy(originalTransaction(fn), {
+    let bodyMs = 0, maxBodyMs = 0, totalCommitMs = 0, maxCommitMs = 0
+    vi.spyOn(db, 'transaction').mockImplementation(fn => new Proxy(originalTransaction((...args: Parameters<typeof fn>) => {
+      const started = performance.now()
+      try { return fn(...args) }
+      finally { bodyMs = performance.now() - started }
+    }), {
       apply(target, receiver, args) {
         if (!Array.isArray(args[0])) return Reflect.apply(target, receiver, args)
         const started = performance.now()
@@ -79,6 +84,9 @@ describe('M2.1 real watcher regressions', () => {
           batches++
           totalBatchMs += elapsed
           maxBatchMs = Math.max(maxBatchMs, elapsed)
+          maxBodyMs = Math.max(maxBodyMs, bodyMs)
+          totalCommitMs += elapsed - bodyMs
+          maxCommitMs = Math.max(maxCommitMs, elapsed - bodyMs)
         }
       }
     }))
@@ -118,17 +126,17 @@ describe('M2.1 real watcher regressions', () => {
       expect(worst).toBeLessThan(500)
       expect(writes).toBe(itemCount)
       expect(maxTurnWrites).toBeGreaterThan(0)
-      expect(maxTurnWrites).toBeLessThanOrEqual(64)
+      expect(maxTurnWrites).toBeLessThanOrEqual(16)
       expect(mediaPathsIn(dbPath('A'))).toHaveLength(itemCount)
     } finally {
       clearInterval(timer)
       clearInterval(reportProgress)
       const finished = performance.now()
       const { status, reconciliation, recoveryPasses } = getWatcherStatus()
-      console.log('M21 watcher 20,000 entries', { fixtureMs: started - fixtureStarted, elapsedMs: finished - started,
+      console.log('M21 watcher 20,000 entries', { fixtureVolume: parse(root).root, fixtureMs: started - fixtureStarted, elapsedMs: finished - started,
         registrationMs: readyAt === undefined ? null : readyAt - started,
         reconciliationMs: readyAt === undefined ? null : finished - readyAt,
-        status, reconciliation, recoveryPasses, writes, batches, totalBatchMs, maxBatchMs, worst, ticks, maxTurnWrites })
+        status, reconciliation, recoveryPasses, writes, batches, totalBatchMs, maxBatchMs, maxBodyMs, totalCommitMs, maxCommitMs, worst, ticks, maxTurnWrites })
     }
   }, 300000)
   it('detects creation, nested files, rename, deletion and a rapid burst', async () => {

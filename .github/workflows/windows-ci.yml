@@ -20,6 +20,9 @@ jobs:
         run: ./scripts/release-candidate/ci-prepare.ps1
       - run: npm run typecheck
       - run: npm run test
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
       - run: node --test scripts/release-candidate/release-preparation.test.cjs
       - name: Build and inspect the local Windows installer
         shell: pwsh

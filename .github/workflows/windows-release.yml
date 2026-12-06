@@ -57,6 +57,9 @@ jobs:
         shell: pwsh
       - run: npm run typecheck
       - run: npm run test
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
       - run: node --test scripts/release-candidate/release-preparation.test.cjs
       - name: Build and inspect final NSIS installer
         id: package

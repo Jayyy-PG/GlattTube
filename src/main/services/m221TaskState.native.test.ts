@@ -138,9 +138,9 @@ describe('M2.2.1 original production IPC / SQLite / watcher failures', () => {
 
   it('B3 retains partial committed work and the failed batch across shutdown', async () => {
     const t = fixture(Object.fromEntries(Array.from({ length: 501 }, (_, i) => [`${String(i).padStart(4, '0')}.mp4`, 'x'.repeat(i + 1)])))
-    // Seven batches of 64 commit; the last batch fails on its final insert.
-    // All 53 entries in that batch must roll back and count as database errors.
-    const counts = { imported: 448, databaseErrors: 53 }
+    // 31 batches of 16 commit; the last batch fails on its final insert.
+    // All five entries in that batch must roll back and count as database errors.
+    const counts = { imported: 496, databaseErrors: 5 }
     getDb().exec("CREATE TRIGGER fixture_batch BEFORE INSERT ON media WHEN NEW.path LIKE '%0500.mp4' BEGIN SELECT RAISE(FAIL, 'final batch'); END")
     startWatcher([t.root], win, 'A')
     await until(() => t.monitor()?.watcher?.reconciliation === 'degraded', 6000)
