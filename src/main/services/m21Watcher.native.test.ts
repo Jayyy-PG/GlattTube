@@ -40,35 +40,97 @@ describe('M2.1 real watcher regressions', () => {
     expect(getMedia(id)).toMatchObject({ id, title: 'Kept', size: 15 })
   })
   it('initializes and reconciles 20,000 indexed entries without blocking the Main heartbeat', async () => {
-    const root = makeTree(Object.fromEntries(Array.from({ length: 20000 }, (_, i) => [`folder${i % 100}/clip${i}.mp4`, `${i}`])))
-    trees.push(root); const { dbPath } = setupProfiles(['A'])
-    ingestBatch(Array.from({ length: 20000 }, (_, i) => ({ path: join(root, `folder${i % 100}`, `clip${i}.mp4`),
-      name: `clip${i}.mp4`, root, ext: '.mp4', type: 'video', category: 'Allgemein', size: 0, mtime: '2020' })), 'A')
+    const itemCount = 20_000
+    const fixtureStarted = performance.now()
+    const root = makeTree({})
+    trees.push(root)
+    const folders = Array.from({ length: 100 }, (_, i) => join(root, 'folder' + i))
+    for (const folder of folders) fs.mkdirSync(folder)
+    const items = Array.from({ length: itemCount }, (_, i) => {
+      const name = 'clip' + i + '.mp4'
+      const path = join(folders[i % folders.length], name)
+      fs.writeFileSync(path, String(i))
+      return { path, name, root, ext: '.mp4', type: 'video' as const, category: 'Allgemein', size: 0, mtime: '2020' }
+    })
+    const { dbPath } = setupProfiles(['A'])
+    ingestBatch(items, 'A')
     const watch = vi.spyOn(fs, 'watch')
     const db = getDb()
-    // Count actual scan-state writes in one event-loop turn, regardless of runner speed.
-    let turnWrites = 0, maxTurnWrites = 0
+    // Count committed scan-state writes even on a slower runner.
+    let turnWrites = 0, maxTurnWrites = 0, writes = 0
+    let lastWrite = 0
     db.function('record_scan_write', () => {
       if (turnWrites === 0) setImmediate(() => { turnWrites = 0 })
       maxTurnWrites = Math.max(maxTurnWrites, ++turnWrites)
+      writes++
+      lastWrite = performance.now()
       return null
     })
     db.exec('CREATE TEMP TRIGGER scan_write AFTER INSERT ON scan_file_state BEGIN SELECT record_scan_write(); END')
-    let last = performance.now(), worst = 0, ticks = 0
-    const timer = setInterval(() => { const now = performance.now(); worst = Math.max(worst, now - last); last = now; ticks++ }, 20)
+    const originalTransaction = db.transaction.bind(db)
+    let batches = 0, totalBatchMs = 0, maxBatchMs = 0
+    vi.spyOn(db, 'transaction').mockImplementation(fn => new Proxy(originalTransaction(fn), {
+      apply(target, receiver, args) {
+        if (!Array.isArray(args[0])) return Reflect.apply(target, receiver, args)
+        const started = performance.now()
+        try { return Reflect.apply(target, receiver, args) }
+        finally {
+          const elapsed = performance.now() - started
+          batches++
+          totalBatchMs += elapsed
+          maxBatchMs = Math.max(maxBatchMs, elapsed)
+        }
+      }
+    }))
+    const started = performance.now()
+    let last = started, worst = 0, ticks = 0, readyAt: number | undefined
+    const timer = setInterval(() => {
+      const now = performance.now()
+      worst = Math.max(worst, now - last); last = now; ticks++
+    }, 20)
+    const reportProgress = setInterval(() => {
+      const { status, reconciliation, recoveryPasses } = getWatcherStatus()
+      console.log('M21 watcher progress', { elapsedMs: Math.round(performance.now() - started), status, reconciliation, recoveryPasses, writes })
+    }, 15000)
     try {
       startWatcher([root], win, 'A')
-      await until(() => getWatcherStatus().status === 'ready', 60000)
-      await until(() => getWatcherStatus().reconciliation === 'complete', 60000)
+      // Registration on Windows also enumerates 20,000 files. This is wall
+      // time for real filesystem I/O, independent of the 500ms heartbeat.
+      await until(() => {
+        const { status } = getWatcherStatus()
+        if (status === 'failed') throw new Error('Watcher registration failed')
+        return status === 'ready'
+      }, 120000)
+      readyAt = performance.now()
+      await until(() => {
+        const { reconciliation } = getWatcherStatus()
+        if (reconciliation === 'degraded' || reconciliation === 'cancelled' || reconciliation === 'stopped') {
+          throw new Error('Watcher reconciliation entered ' + reconciliation)
+        }
+        if (reconciliation === 'complete') return true
+        if (performance.now() - Math.max(lastWrite, readyAt!) > 30000) {
+          throw new Error('Watcher reconciliation stopped making progress after ' + writes + ' writes')
+        }
+        return false
+      }, 120000)
       expect(watch).not.toHaveBeenCalled()
       expect(ticks).toBeGreaterThan(5)
-      console.log('M21 watcher 20000 heartbeat', { worst, ticks, maxTurnWrites })
       expect(worst).toBeLessThan(500)
+      expect(writes).toBe(itemCount)
       expect(maxTurnWrites).toBeGreaterThan(0)
       expect(maxTurnWrites).toBeLessThanOrEqual(64)
-      expect(mediaPathsIn(dbPath('A'))).toHaveLength(20000)
-    } finally { clearInterval(timer) }
-  }, 90000)
+      expect(mediaPathsIn(dbPath('A'))).toHaveLength(itemCount)
+    } finally {
+      clearInterval(timer)
+      clearInterval(reportProgress)
+      const finished = performance.now()
+      const { status, reconciliation, recoveryPasses } = getWatcherStatus()
+      console.log('M21 watcher 20,000 entries', { fixtureMs: started - fixtureStarted, elapsedMs: finished - started,
+        registrationMs: readyAt === undefined ? null : readyAt - started,
+        reconciliationMs: readyAt === undefined ? null : finished - readyAt,
+        status, reconciliation, recoveryPasses, writes, batches, totalBatchMs, maxBatchMs, worst, ticks, maxTurnWrites })
+    }
+  }, 300000)
   it('detects creation, nested files, rename, deletion and a rapid burst', async () => {
     const root = makeTree({}); trees.push(root); const { dbPath } = setupProfiles(['A'])
     startWatcher([root], win, 'A'); await until(() => getWatcherStatus().status === 'ready')
