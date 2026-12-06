@@ -28,6 +28,9 @@ import type { WatchedFolder } from '../../shared/tasks'
 import { listOperations, operationOutcome } from './profileSession'
 import { createWatcherTask, updateWatcherTask, stopWatcherTask } from './profileSession'
 
+// Reconciliation runs while the UI is active. Bound its synchronous SQLite work per turn.
+const RECONCILIATION_BATCH_SIZE = 64
+
 let watcher: WatcherTransport | null = null
 let watchedRoots: string[] = []
 let watchedProfileId = ''
@@ -226,6 +229,7 @@ export function startWatcher(
         updateWatcherTask(taskId, { state: 'running', phase: 'reconciling', cancellable: true })
         const seenByRoot = new Map<string, Set<string>>()
         const result = await importFolders(folders, profileId, { op, cancelToken: op.token, onProgress: update,
+          batchSize: RECONCILIATION_BATCH_SIZE,
           onDiscovered: batch => { for (const item of batch) {
             let seen = seenByRoot.get(item.root)
             if (!seen) seenByRoot.set(item.root, seen = new Set())

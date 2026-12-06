@@ -138,14 +138,17 @@ describe('M2.2.1 original production IPC / SQLite / watcher failures', () => {
 
   it('B3 retains partial committed work and the failed batch across shutdown', async () => {
     const t = fixture(Object.fromEntries(Array.from({ length: 501 }, (_, i) => [`${String(i).padStart(4, '0')}.mp4`, 'x'.repeat(i + 1)])))
-    getDb().exec("CREATE TRIGGER fixture_batch BEFORE INSERT ON media WHEN NEW.path LIKE '%0500.mp4' BEGIN SELECT RAISE(FAIL, 'second batch'); END")
+    // Seven batches of 64 commit; the last batch fails on its final insert.
+    // All 53 entries in that batch must roll back and count as database errors.
+    const counts = { imported: 448, databaseErrors: 53 }
+    getDb().exec("CREATE TRIGGER fixture_batch BEFORE INSERT ON media WHEN NEW.path LIKE '%0500.mp4' BEGIN SELECT RAISE(FAIL, 'final batch'); END")
     startWatcher([t.root], win, 'A')
     await until(() => t.monitor()?.watcher?.reconciliation === 'degraded', 6000)
     const id = t.monitor().id
-    expect(t.monitor().counts).toMatchObject({ imported: 500, databaseErrors: 1 })
+    expect(t.monitor().counts).toMatchObject(counts)
     await stopWatcher()
-    expect(taskSnapshot('A', 0, 50).tasks.find(t => t.id === id)).toMatchObject({ state: 'partial', counts: { imported: 500, databaseErrors: 1 }, result: { allRootsProcessed: false } })
-    expect(mediaPathsIn(t.dbPath('A'))).toHaveLength(500)
+    expect(taskSnapshot('A', 0, 50).tasks.find(t => t.id === id)).toMatchObject({ state: 'partial', counts, result: { allRootsProcessed: false } })
+    expect(mediaPathsIn(t.dbPath('A'))).toHaveLength(counts.imported)
   })
 
   it('B3 replaces a failed pass only with an actually successful retry, then stops once', async () => {

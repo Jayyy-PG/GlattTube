@@ -1,10 +1,23 @@
-import { openSync, readSync, closeSync, promises as fsp } from 'fs'
+import { constants, openSync, readSync, closeSync, promises as fsp } from 'fs'
 import { createHash } from 'crypto'
 import { findSameSizePaths, listForDedupe, mergeDuplicateInto } from '../db/queries'
 import type { ProfileOperation } from './profileSession'
 
 const CHUNK = 262144 // 256 KB sampled from the head and tail
 const COMPARE_CHUNK = 1048576 // 1 MB per read when verifying full content
+// Windows libuv UV_FS_O_EXLOCK (uv/win.h): open the existing file with CreateFileW share mode 0.
+// Node passes numeric open flags through but does not expose this constant.
+const WINDOWS_EXCLUSIVE_READ = constants.O_RDONLY | 0x10000000
+
+async function openForComparison(path: string): Promise<import('fs/promises').FileHandle | null> {
+  if (process.platform !== 'win32') return fsp.open(path, 'r')
+  try {
+    return await fsp.open(path, WINDOWS_EXCLUSIVE_READ)
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'EBUSY') return null
+    throw error
+  }
+}
 
 /**
  * Cheap content fingerprint: byte size + SHA-1 of the first and last 256 KB.
@@ -60,7 +73,7 @@ export async function fileFingerprintAsync(path: string, size: number): Promise<
 
 /** Everything that changes when a file is modified or replaced. */
 function stamp(st: import('fs').BigIntStats): string {
-  return `${st.dev}:${st.ino}:${st.size}:${st.mtimeNs}`
+  return `${st.dev}:${st.ino}:${st.size}:${st.mtimeNs}:${st.ctimeNs}`
 }
 
 /** Read exactly `len` bytes at `pos` (looping over short reads); returns how many were available. */
@@ -78,19 +91,21 @@ async function readFull(fh: import('fs/promises').FileHandle, buf: Buffer, len: 
  * Full byte-for-byte equality, streamed in 1 MB chunks: bounded memory and
  * async, so even multi-GB files never block the Electron main process.
  *
- * Fails closed — "not proven equal" — unless BOTH files were provably stable
- * for the whole comparison: device, file id, size and modification time
- * (ns) are taken from the open handles and from the paths before and after
- * the comparison and must all be unchanged (a file edited or replaced while
- * it was being compared could otherwise be called identical to the other).
+ * On Windows, exclusive handles prevent concurrent content writes and file
+ * replacement. An open writer can delay timestamp updates, so matching times
+ * alone cannot prove equality. Busy files are left alone.
+ * Compare identity, size and both timestamps on the handles and the paths
+ * before and after reading, including on platforms without exclusive opens.
  * Short reads are completed; a premature end of file means "changed".
  * Also false when `shouldStop()` turns true. Read errors are thrown —
  * callers treat them as "not proven equal".
  */
 export async function sameContent(a: string, b: string, shouldStop?: () => boolean): Promise<boolean> {
-  const fa = await fsp.open(a, 'r')
+  const fa = await openForComparison(a)
+  if (!fa) return false
   try {
-    const fb = await fsp.open(b, 'r')
+    const fb = await openForComparison(b)
+    if (!fb) return false
     try {
       const snapshot = async (): Promise<string[]> => {
         const [ha, hb, pa, pb] = await Promise.all([

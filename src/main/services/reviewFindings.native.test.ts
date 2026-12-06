@@ -227,16 +227,38 @@ describe('D (P1) — dedupe integrity', () => {
   it('a file modified during comparison is never reported identical', async () => {
     const big = Buffer.alloc(3 * 1048576, 7)
     const t = tree({ 'a.bin': big, 'b.bin': big })
-    let calls = 0
+    let calls = 0, blocked = false
     const same = await sameContent(join(t, 'a.bin'), join(t, 'b.bin'), () => {
       if (++calls === 2) {
-        const fd = openSync(join(t, 'b.bin'), 'r+')
-        writeSync(fd, Buffer.from([9]), 0, 1, 0) // change a byte that was already compared
-        closeSync(fd)
+        try {
+          const fd = openSync(join(t, 'b.bin'), 'r+')
+          try { writeSync(fd, Buffer.from([9]), 0, 1, 0) } // change a byte that was already compared
+          finally { closeSync(fd) }
+        } catch (error) {
+          if (process.platform !== 'win32' || (error as NodeJS.ErrnoException).code !== 'EBUSY') throw error
+          blocked = true
+        }
       }
       return false
     })
-    expect(same).toBe(false)
+    expect(calls).toBeGreaterThanOrEqual(2)
+    if (process.platform === 'win32') {
+      expect(blocked).toBe(true)
+      expect(same).toBe(true) // The two files remained equal because opening the writer failed.
+    } else {
+      expect(same).toBe(false)
+    }
+  })
+
+  it.runIf(process.platform === 'win32')('cannot prove equality while either file has an open writer', async () => {
+    const t = tree({ 'a.bin': 'IDENTICAL', 'b.bin': 'IDENTICAL' })
+    const a = join(t, 'a.bin'), b = join(t, 'b.bin')
+    for (const path of [a, b]) {
+      const writer = openSync(path, 'r+')
+      try { expect(await sameContent(a, b)).toBe(false) }
+      finally { closeSync(writer) }
+    }
+    expect(await sameContent(a, b)).toBe(true)
   })
 
   it('an ignored file does not suppress an identical allowed file in the same batch', async () => {

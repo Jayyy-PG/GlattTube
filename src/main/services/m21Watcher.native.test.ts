@@ -6,6 +6,7 @@ import { startWatcher, stopWatcher, getWatcherStatus } from './watcher'
 import { WatcherTransport, watcherWorkerCount } from './watcherTransport'
 import { switchToProfile } from '../ipc/profiles'
 import { getMedia, upsertMedia } from '../db/queries'
+import { getDb } from '../db/connection'
 import { mediaId } from '../db/id'
 import { ingestBatch } from './import'
 import { makeTree, setupProfiles, until, mediaPathsIn } from '../test/fixtures'
@@ -44,6 +45,15 @@ describe('M2.1 real watcher regressions', () => {
     ingestBatch(Array.from({ length: 20000 }, (_, i) => ({ path: join(root, `folder${i % 100}`, `clip${i}.mp4`),
       name: `clip${i}.mp4`, root, ext: '.mp4', type: 'video', category: 'Allgemein', size: 0, mtime: '2020' })), 'A')
     const watch = vi.spyOn(fs, 'watch')
+    const db = getDb()
+    // Count actual scan-state writes in one event-loop turn, regardless of runner speed.
+    let turnWrites = 0, maxTurnWrites = 0
+    db.function('record_scan_write', () => {
+      if (turnWrites === 0) setImmediate(() => { turnWrites = 0 })
+      maxTurnWrites = Math.max(maxTurnWrites, ++turnWrites)
+      return null
+    })
+    db.exec('CREATE TEMP TRIGGER scan_write AFTER INSERT ON scan_file_state BEGIN SELECT record_scan_write(); END')
     let last = performance.now(), worst = 0, ticks = 0
     const timer = setInterval(() => { const now = performance.now(); worst = Math.max(worst, now - last); last = now; ticks++ }, 20)
     try {
@@ -52,9 +62,11 @@ describe('M2.1 real watcher regressions', () => {
       await until(() => getWatcherStatus().reconciliation === 'complete', 60000)
       expect(watch).not.toHaveBeenCalled()
       expect(ticks).toBeGreaterThan(5)
+      console.log('M21 watcher 20000 heartbeat', { worst, ticks, maxTurnWrites })
       expect(worst).toBeLessThan(500)
+      expect(maxTurnWrites).toBeGreaterThan(0)
+      expect(maxTurnWrites).toBeLessThanOrEqual(64)
       expect(mediaPathsIn(dbPath('A'))).toHaveLength(20000)
-      console.log('M21 watcher 20000 heartbeat', { worst, ticks })
     } finally { clearInterval(timer) }
   }, 90000)
   it('detects creation, nested files, rename, deletion and a rapid burst', async () => {

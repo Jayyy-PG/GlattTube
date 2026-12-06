@@ -125,6 +125,8 @@ export function ingest(items: ScannedItem[], onProgress?: ProgressFn, profileId 
 export interface ImportOptions {
   /** Explicit file-picker phase only; recursive/mixed inputs stay unknown. */
   knownFiles?: boolean
+  /** Limit synchronous scan work per turn for background reconciliation. */
+  batchSize?: number
   /** Subtree discovery retains its owning watched root and category semantics. */
   rootOverride?: string
   onProgress?: ProgressFn
@@ -304,7 +306,9 @@ async function walkImportFolders(
     for (const root of covered) identities.set(root, { before: await rootIdentity(root), known: knownRootIdentity(root) })
     const res = await streamScan(folder, {
       cancelToken: opts.cancelToken,
+      batchSize: opts.batchSize,
       onBatch: async (batch) => {
+        if (opts.batchSize !== undefined) await new Promise<void>(resolve => setImmediate(resolve))
         for (const item of batch) for (const root of covered) {
           if (isWithin(item.path, root)) foundByRoot.set(root, foundByRoot.get(root)! + 1)
         }
