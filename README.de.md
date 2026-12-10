@@ -4,13 +4,19 @@
 
 GlattTube versammelt deine Videos, Fotos und Audiodateien in einer Mediathek für Windows. Durchsuche Ordner auf deinem PC, auf externen Laufwerken oder in Windows-Netzfreigaben und spiele die Dateien direkt von dort ab.
 
+[![Windows CI](https://github.com/Jayyy-PG/GlattTube/actions/workflows/windows-ci.yml/badge.svg?branch=main&event=push)](https://github.com/Jayyy-PG/GlattTube/actions/workflows/windows-ci.yml)
+
+**[GlattTube für Windows x64 herunterladen](https://github.com/Jayyy-PG/GlattTube/releases/latest)**
+
 [English](README.md) · [Änderungen](CHANGELOG.md)
 
 ![GlattTube-Mediathek mit Vorschaubildern für Videos, Fotos und Audiodateien](docs/screenshots/library.webp)
 
 ## Download
 
-**GlattTube 1.0.0 für Windows x64 wird zur Veröffentlichung vorbereitet.** Der öffentliche Installer und der Updatekanal stehen noch aus. Sobald der Installer freigegeben ist, findest du den Download und seine SHA-256-Prüfsumme unter [GitHub Releases](https://github.com/Jayyy-PG/GlattTube/releases). Prüfe die Datei vor der Installation anhand der [Anleitung](CODE_SIGNING.md).
+Wähle unter **Assets** der neuesten stabilen Version den Installer `GlattTube-Setup-<Version>.exe`. [Release-Übersicht](https://github.com/Jayyy-PG/GlattTube/releases) · [SHA-256-Prüfsummen](https://github.com/Jayyy-PG/GlattTube/releases/latest/download/SHA256SUMS.txt)
+
+Der Installer wird ohne Authenticode-Signatur ausgeliefert. Windows kann einen unbekannten Herausgeber oder eine SmartScreen-Warnung anzeigen. Je nach Gerätevorgaben kann die Installation blockiert werden. Prüfe die SHA-256-Prüfsumme, bevor du den Installer startest. [Prüfanleitung und SmartScreen-Hinweise](CODE_SIGNING.md)
 
 GlattTube ist für **Windows 11 x64** vorgesehen. Plane Speicher für die Anwendung, die Vorschaubilder und deine Exporte ein. Dein Windows-Konto braucht Zugriff auf die eingebundenen Ordner. Welche Dateien sich abspielen lassen, hängt vom Format und den enthaltenen Spuren ab.
 
@@ -64,7 +70,7 @@ npm run typecheck
 ./scripts/release-candidate/ci-package.ps1 local
 ```
 
-Das erste Skript installiert die gepinnten Abhängigkeiten, baut die nativen Komponenten und prüft die Medientools. Solange die FFmpeg-Dateien auf GitHub ausstehen, übergib mit `FFMPEG_RUNTIME_ARCHIVE` den Pfad zum geprüften lokalen ZIP. Das Paketierungsskript gibt Pfad und Prüfsumme des lokalen Installers aus. [Entwicklung und Tests](CONTRIBUTING.md) · [FFmpeg-Quellen](docs/FFMPEG_SOURCE.md)
+Das erste Skript installiert die gepinnten Abhängigkeiten, baut die nativen Komponenten und prüft die Medientools. Für eine lokale FFmpeg-Quelle kannst du mit `FFMPEG_RUNTIME_ARCHIVE` den Pfad zum geprüften Laufzeit-ZIP angeben. Das Paketierungsskript gibt Pfad und Prüfsumme des lokalen Installers aus. [Entwicklung und Tests](CONTRIBUTING.md) · [FFmpeg-Quellen](docs/FFMPEG_SOURCE.md)
 
 ## Architektur
 
@@ -72,7 +78,7 @@ Die Oberfläche verwendet **React, TypeScript, Tailwind CSS und Zustand**. Eine 
 
 ## Updates und Datenschutz
 
-Das Updateverfahren ist für Release-Builds vorgesehen. GlattTube prüft das Update-Manifest mit Ed25519 und den vollständigen Installer anhand der signierten SHA-512-Prüfsumme. Download und Installation erfordern eine Bestätigung. Der Installer besitzt keine Authenticode-Signatur. Windows kann deshalb einen unbekannten Herausgeber oder eine SmartScreen-Warnung anzeigen. [Codesignierungsrichtlinie](CODE_SIGNING.md)
+Die Update-Erkennung wurde mit der installierten öffentlichen Version bestätigt. GlattTube prüft die Ed25519-Signatur des Update-Manifests und vor der Installation den vollständigen Installer anhand der signierten SHA-512-Prüfsumme. Download und Installation erfordern eine Bestätigung. Die praktische Prüfung des vollständigen automatischen Wechsels zwischen öffentlichen Versionen steht noch aus. [Richtlinie zur Update-Signatur](CODE_SIGNING.md)
 
 Profile, Einstellungen, Wiedergabeverlauf und Vorschaubilder liegen lokal unter `%APPDATA%\glatttube`. GlattTube greift auf die von dir ausgewählten Ordner zu. Ein aktivierter Updatekanal kontaktiert GitHub für Release-Informationen und angeforderte Downloads. [Datenschutzhinweise](PRIVACY.md)
 

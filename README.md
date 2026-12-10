@@ -4,13 +4,19 @@
 
 GlattTube brings the videos, photos and audio you already have into one Windows media library. Browse folders on your PC, an external drive or a Windows network share, then play and organise the files where they are.
 
+[![Windows CI](https://github.com/Jayyy-PG/GlattTube/actions/workflows/windows-ci.yml/badge.svg?branch=main&event=push)](https://github.com/Jayyy-PG/GlattTube/actions/workflows/windows-ci.yml)
+
+**[Download GlattTube for Windows x64](https://github.com/Jayyy-PG/GlattTube/releases/latest)**
+
 [Deutsch](README.de.md) · [Changelog](CHANGELOG.md)
 
 ![GlattTube library with a grid of video, photo and audio thumbnails](docs/screenshots/library.webp)
 
 ## Download
 
-**GlattTube 1.0.0 for Windows x64 is in release preparation.** The public installer and update feed are pending. When the installer is published, the [GitHub Releases page](https://github.com/Jayyy-PG/GlattTube/releases) will provide the download and SHA-256 checksum. Follow the [verification instructions](CODE_SIGNING.md) before running it.
+From the latest stable release, choose `GlattTube-Setup-<version>.exe` under **Assets**. [Release history](https://github.com/Jayyy-PG/GlattTube/releases) · [SHA-256 checksums](https://github.com/Jayyy-PG/GlattTube/releases/latest/download/SHA256SUMS.txt)
+
+The installer is distributed without an Authenticode signature. Windows may show an unknown-publisher or SmartScreen warning, and device policy may block installation. Verify the SHA-256 checksum before running the installer. [Verification instructions and SmartScreen details](CODE_SIGNING.md)
 
 The supported target is **Windows 11 x64**. Allow disk space for the application, thumbnail cache and any exports. Your Windows account needs access to the media folders you add. Playback depends on the format and the streams inside the file.
 
@@ -64,7 +70,7 @@ npm run typecheck
 ./scripts/release-candidate/ci-package.ps1 local
 ```
 
-The first script installs locked dependencies, builds the native components and verifies the pinned media tools. Before the FFmpeg assets are hosted on GitHub, set `FFMPEG_RUNTIME_ARCHIVE` to the verified local runtime ZIP. The packaging script prints the location and checksum of the local installer. See [Contributing](CONTRIBUTING.md) for development and testing and [FFmpeg source](docs/FFMPEG_SOURCE.md) for the runtime build.
+The first script installs locked dependencies, builds the native components and verifies the pinned media tools. To supply the FFmpeg runtime locally, set `FFMPEG_RUNTIME_ARCHIVE` to the verified runtime ZIP. The packaging script prints the location and checksum of the local installer. See [Contributing](CONTRIBUTING.md) for development and testing and [FFmpeg source](docs/FFMPEG_SOURCE.md) for the runtime build.
 
 ## Architecture
 
@@ -72,7 +78,7 @@ The interface uses **React, TypeScript, Tailwind CSS and Zustand**. A typed Elec
 
 ## Updates and privacy
 
-The update flow is intended for release builds. GlattTube verifies an Ed25519 signature on the update manifest, then checks the full installer against the signed SHA-512 before installation. Downloads and installation require confirmation. The Windows installer has no Authenticode signature, so Windows can show an unknown-publisher or SmartScreen prompt. [Update signing policy](CODE_SIGNING.md)
+Update checks have been confirmed in the installed public release. GlattTube verifies the Ed25519 signature on the update manifest and checks the complete installer against the signed SHA-512 checksum before installation. Download and installation require confirmation. End-to-end verification of an automatic upgrade between public releases is pending. [Update signing policy](CODE_SIGNING.md)
 
 Profiles, settings, playback history and thumbnails are stored locally under `%APPDATA%\glatttube`. GlattTube accesses the folders you choose. An enabled update channel contacts GitHub for release metadata and requested downloads. [Privacy details](PRIVACY.md)
 
