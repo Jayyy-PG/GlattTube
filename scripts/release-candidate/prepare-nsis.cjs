@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const cp = require('node:child_process');
 const assert = require('node:assert/strict');
 const pins = require('../../resources/licenses/nsis-inputs.json');
+const { getPath7za } = require('app-builder-lib/out/toolsets/7zip');
 
 const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
@@ -101,18 +102,27 @@ async function writeInstallerSources(root, source, toolset) {
   fs.mkdirSync(folder);
   const downloads = path.join(root, 'installer-source-inputs');
   fs.mkdirSync(downloads);
+  // The Windows system tar on some hosts cannot decode LZMA in 7z archives.
+  // Use the same pinned 7-Zip toolset that electron-builder uses for NSIS.
+  const sevenZip = await getPath7za();
+  const extract7z = (file, destination, entries, exclude = []) => {
+    run(sevenZip, ['x', '-bd', '-y', '-o' + destination, ...exclude, '--', file, ...entries]);
+  };
   for (const input of pins.sources) {
     const local = process.env.NSIS_SOURCES_DIRECTORY && path.join(process.env.NSIS_SOURCES_DIRECTORY, input.name);
     const file = await provision(input, downloads, local);
     if (input.name === 'Nsis7z-19.00.7z') {
       const plugin = path.join(folder, 'Nsis7z-19.00');
       fs.mkdirSync(plugin);
-      run('tar.exe', ['-xf', file, '--exclude=*.vcxproj.user', '-C', plugin, 'Contrib/nsis7z']);
+      extract7z(file, plugin, ['Contrib/nsis7z'], ['-xr!*.vcxproj.user']);
     } else if (input.name === 'UAC.zip' || input.name === 'elevate-1.3.0-redist.7z') {
       const component = path.join(folder, input.name === 'UAC.zip' ? 'UAC-0.2.4c' : 'elevate-1.3.0');
       fs.mkdirSync(component);
-      const selection = input.name === 'UAC.zip' ? ['--exclude=Plugins/*'] : ['src'];
-      run('tar.exe', ['-xf', file, '-C', component, ...selection]);
+      if (input.name === 'UAC.zip') {
+        run('tar.exe', ['-xf', file, '-C', component, '--exclude=Plugins/*']);
+      } else {
+        extract7z(file, component, ['src']);
+      }
     } else {
       fs.copyFileSync(file, path.join(folder, input.name));
     }
@@ -122,7 +132,7 @@ async function writeInstallerSources(root, source, toolset) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, text, 'utf8');
   }
-  run('tar.exe', ['-xf', path.join(folder, '7z1900-src.7z'), '-C', folder, 'DOC/License.txt', 'DOC/copying.txt', 'DOC/unRarLicense.txt']);
+  extract7z(path.join(folder, '7z1900-src.7z'), folder, ['DOC/License.txt', 'DOC/copying.txt', 'DOC/unRarLicense.txt']);
   fs.cpSync(path.join(source, 'scripts/release-candidate/nsis-shell'), path.join(folder, 'GlattTube-NSIS-shell'), { recursive: true });
   fs.copyFileSync(path.join(source, 'LICENSE'), path.join(folder, 'GlattTube-NSIS-shell', 'LICENSE'));
   fs.copyFileSync(path.join(source, 'docs/NSIS_NOTICES.md'), path.join(folder, 'README.md'));
